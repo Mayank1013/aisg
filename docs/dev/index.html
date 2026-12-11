@@ -1494,6 +1494,8 @@ html[data-motion="reduced"] .prow:active,html[data-motion="reduced"] .glass-row:
 @media (max-width:640px){.rr-add{flex:1 1 100%}.rr-add .field{flex:1;width:auto}.rr-cp{flex:1 1 100%;justify-content:stretch}.rr-cp .btn{flex:1}}
 @media (prefers-reduced-motion:reduce){.rr-c,.rr-in,.rr-rm{transition:none}}
 @media (max-width:640px){.rr .rr-a{min-width:150px;width:auto}.rr-p{min-width:104px}.rr{min-width:0}}
+.wl-err{min-height:20px;margin-top:10px;font-size:14px;color:var(--r-fg)}
+.wl-card .btn:not(.primary){background:var(--well);box-shadow:none}
 /* ===== ad hoc tasks ===== */
 .oc0{--oh:330}.oc1{--oh:215}.oc2{--oh:155}.oc3{--oh:28}.oc4{--oh:265}.oc5{--oh:190}.oc6{--oh:48}.oc7{--oh:95}.oc8{--oh:5}.oc9{--oh:240}
 .oc-x{--oh:0;--os:0%}
@@ -2188,7 +2190,7 @@ const rrDelP=(pid,id)=>{const p=P(pid),r=rrOf(p);del(()=>{r.pe=r.pe.filter(x=>x.
 const rrDelW=(pid,id)=>{const p=P(pid),r=rrOf(p);del(()=>{r.rw=r.rw.filter(w=>w.id!=id);touch(p)},'Activity removed','rr-'+id)};
 function rrHTML(p){const{pe,rw}=rrData(p),role=pe.some(x=>x.r.trim()),n=pe.length+1;
  const W='font-family:Calibri,Arial,sans-serif;font-size:13px;color:#1b2440;',td=W+'border:1px solid #d5dbec;padding:6px 10px;',hd=td+'background:#e9edf8;font-weight:bold;',F={R:['#1b2a52','#ffffff'],A:['#fde3bd','#7a3a00'],C:['#dbe6ff','#1b2a52'],I:['#eef1f8','#4a5574']};
- const cell=v=>v?`<td bgcolor="${F[v][0]}" style="${td}background:${F[v][0]};color:${F[v][1]};font-weight:bold;text-align:center">${v}</td>`:`<td style="${td}text-align:center">&nbsp;</td>`;
+ const cell=v=>v?`<td bgcolor="${F[v][0]}" style="${td}background:${F[v][0]};color:${F[v][1]};font-weight:bold;text-align:center"><font color="${F[v][1]}"><b>${v}</b></font></td>`:`<td style="${td}text-align:center">&nbsp;</td>`;
  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td colspan="${n}" style="${W}font-size:15px;font-weight:bold;padding:0 0 8px">Roles and responsibilities · ${E(p.name)}</td></tr><tr><td style="${hd}">Activity</td>${pe.map(x=>`<td style="${hd}text-align:center">${E(x.n)}</td>`).join('')}</tr>${role?`<tr><td style="${td}color:#6b7491">Role</td>${pe.map(x=>`<td style="${td}color:#6b7491;text-align:center">${E(x.r)}</td>`).join('')}</tr>`:''}${rw.map(w=>`<tr><td style="${td}">${E(w.t)}</td>${pe.map(x=>cell(w.c[x.id]||'')).join('')}</tr>`).join('')}<tr><td colspan="${n}" style="${W}padding:8px 0 0;color:#6b7491;font-size:12px">R = Responsible · A = Accountable · C = Consulted · I = Informed</td></tr></table>`}
 function rrTSV(p){const{pe,rw}=rrData(p),rows=[['Activity',...pe.map(x=>x.n)]];if(pe.some(x=>x.r.trim()))rows.push(['Role',...pe.map(x=>x.r)]);rw.forEach(w=>rows.push([w.t,...pe.map(x=>w.c[x.id]||'')]));rows.push(['R = Responsible, A = Accountable, C = Consulted, I = Informed']);return rows.map(r=>r.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')}
 const rrReady=p=>{const{pe,rw}=rrData(p);if(pe.length&&rw.length)return true;toast('Add at least one person and one activity first');return false};
@@ -2340,7 +2342,7 @@ function revOk(id){const p=P(id);touch(p);p.asof='Reviewed '+fdl(today());V.rv[i
 /* ---------- Report / Outlook ---------- */
 function scHTML(p){const ph=phg(p),g=prag(p),W='font-family:Calibri,Arial,sans-serif;',td=W+'border:1px solid #d5d9e4;padding:7px 10px;font-size:13px;color:#1b2440;',hd=td+'font-weight:bold;background:#f3f5fa;',d=lastUpd(p);
  const li=a=>a.length?a.join('<br>'):'—',row=(t,b)=>`<tr><td colspan="8" style="${td}"><b>${t}</b><br>${b}</td></tr>`,xr=xrows(p,td),xf=xfoot(p,td);
- return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:760px;margin:0 0 22px"><tr><td colspan="8" bgcolor="#1b2a52" style="${W}background:#1b2a52;color:#ffffff;padding:11px 14px;font-size:16px;font-weight:bold">${E(p.name)}<br><span style="font-size:12px;font-weight:normal;color:#c9d0f0">${E(stg(p))}${stg(p)?' · ':''}RAG: ${g=='N'?'Not rated':RL[g]}</span></td></tr>${xr.top}
+ return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:760px;margin:0 0 22px"><tr><td colspan="8" bgcolor="#1b2a52" style="${W}background:#1b2a52;color:#ffffff;padding:11px 14px;font-size:16px;font-weight:bold"><font color="#ffffff"><b style="color:#ffffff">${E(p.name)}</b></font><br><font color="#c9d0f0"><span style="font-size:12px;font-weight:normal;color:#c9d0f0">${E(stg(p))}${stg(p)?' · ':''}RAG: ${g=='N'?'Not rated':RL[g]}</span></font></td></tr>${xr.top}
  <tr><td width="90" style="${hd}">Steps</td>${PH.map(h=>`<td style="${hd}text-align:center">${h}</td>`).join('')}</tr>
  <tr><td style="${hd}">Progress</td>${ph.map(c=>`<td bgcolor="${PC[c.s]}" style="${td}background:${PC[c.s]};text-align:center">${c.s}</td>`).join('')}</tr>
  <tr><td style="${hd}">Owner</td>${ph.map(c=>`<td style="${td}text-align:center">${E(c.o||'TBD')}</td>`).join('')}</tr>
@@ -2493,6 +2495,19 @@ function guidePg(){if(!S.guideSeen){S.guideSeen=1;setTimeout(persist,0)}
    <li>${ic('check',16)}<span>Search anything with <kbd>Ctrl</kbd> <kbd>K</kbd>.</span></li>
    <li>${ic('check',16)}<span>Back up from Settings. Clearing browser data erases your projects.</span></li></ul>
    <label class="sw gd-pin"><input type="checkbox" role="switch" ${S.navPin?'checked':''} onchange="S.navPin=this.checked;sv()"><span class="tg"></span><span class="grow"><b>Keep the menu open</b><br><span class="muted">Show the full left menu all the time.</span></span></label></section>`}
+/* ---------- Sealed starter data (personal copy only) ---------- */
+const SEALED=/*@SEALED*/null;
+const b64b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),npw=s=>String(s).trim().toLowerCase().replace(/[\s-]/g,'');
+async function openSealed(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(npw(pw)),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64b(SEALED.s),iterations:SEALED.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64b(SEALED.i)},key,b64b(SEALED.c));return JSON.parse(new TextDecoder().decode(pt))}
+function unlock(){if($('#wl'))return;const w=document.createElement('div');w.id='wl';
+ w.innerHTML=`<div class="wl-card split" role="dialog" aria-modal="true" aria-label="Unlock your tracker">${bpan(WART,'Plan it. Track it. Send the update in one click.','Built for weekly updates')}<div class="wl-main"><span class="s-sp">${ic('shield',28)}</span><h1>Unlock your tracker</h1><p>Your projects are saved inside this page, locked with a passphrase. Enter it once and they open here, then stay in this browser.</p><label class="fld wl-f"><span>Passphrase</span><div class="ctl"><i class="fi">${ic('shield',18)}</i><input class="field" id="wpw" type="password" placeholder="xxxx-xxxx-xxxx-xxxx" autocomplete="current-password" spellcheck="false" aria-label="Passphrase"></div></label><div class="wl-err" id="wer" role="alert" aria-live="polite"></div><button class="btn primary" id="wun">Unlock</button><button class="btn" id="wsk" type="button">Start empty instead</button><div class="wl-note">${ic('shield',18)}<span>Unlocking happens in this browser. The passphrase is never sent anywhere.</span></div></div></div>`;
+ document.body.appendChild(w);const bt=$('#wun'),er=$('#wer'),pw=$('#wpw'),done=()=>{w.classList.add('gone');setTimeout(()=>w.remove(),700)};
+ const go1=async()=>{if(!pw.value.trim()){pw.focus();er.textContent='Enter your passphrase.';return}
+  if(!(window.crypto&&crypto.subtle)){er.textContent='This browser cannot unlock the file here. Open the page over https in a current Chrome or Edge.';return}
+  bt.disabled=true;bt.textContent='Unlocking…';er.textContent='';
+  try{const d=await openSealed(pw.value);if(!d||!Array.isArray(d.projects))throw 0;S=d;fix();persist();done();toast('Unlocked. Your tracker is saved in this browser.');go('dash')}
+  catch(e){bt.disabled=false;bt.textContent='Unlock';er.textContent="That passphrase didn't work. Check for typos and try again.";pw.select()}};
+ bt.onclick=go1;pw.onkeydown=e=>{if(e.key=='Enter')go1()};$('#wsk').onclick=()=>{w.remove();welcome()};setTimeout(()=>pw.focus({preventScroll:true}),450)}
 /* ---------- Welcome ---------- */
 function welcome(){if($('#wl'))return;const w=document.createElement('div');w.id='wl';
  w.innerHTML=`<div class="wl-card split" role="dialog" aria-modal="true" aria-label="Welcome">${bpan(WART,'Plan it. Track it. Send the update in one click.','Built for weekly updates')}<div class="wl-main"><span class="s-sp">${ic('spark',28)}</span><h1>Welcome to Khushi OS</h1><p>Plan AI projects stage by stage, keep your weekly status in one place, and copy it straight into Outlook.</p><label class="fld wl-f"><span>Your name</span><div class="ctl"><i class="fi">${ic('user',18)}</i><input class="field" id="wn" placeholder="What should we call you?" autocomplete="given-name" maxlength="40" aria-label="Your name"></div></label><button class="btn primary" id="wgo">Continue</button><div class="wl-note">${ic('shield',18)}<span>${TEAM?'Everything you enter stays on this computer. Nothing is sent anywhere.':'Your projects are saved to your account.'}</span></div></div></div>`;
@@ -2519,5 +2534,5 @@ function openPal(){if($('#wl'))return;closeMenu();hideTip(true);let c=$('#cp');i
  c.onclick=e=>{if(e.target===c)closePal()};c.onkeydown=palKey;palSel=0;$('#cpi').oninput=()=>{palSel=0;palRender()};palRender();requestAnimationFrame(()=>{c.classList.add('on');$('#cpi').focus({preventScroll:true})})}
 function closePal(skipFocus){const c=$('#cp');if(!c)return;c.classList.remove('on');if(!skipFocus&&lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();openPal()}else if(e.key=='/'&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.isContentEditable)){e.preventDefault();const hs=V.pg=='dash'&&$('#hs');if(hs)hs.focus();else openPal()}});
-fromHash();applyLook();paint('nav');$$('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic,20));fsInit().then(()=>{if(!S.me)welcome();else if(!S.guideSeen&&(!location.hash||location.hash=='#overview'))go('guide')});
+fromHash();applyLook();paint('nav');$$('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic,20));fsInit().then(()=>{if(!S.me&&SEALED)unlock();else if(!S.me)welcome();else if(!S.guideSeen&&(!location.hash||location.hash=='#overview'))go('guide')});
 </script></body></html>
