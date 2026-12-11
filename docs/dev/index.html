@@ -1424,6 +1424,31 @@ body[data-pg="proj"] #page,body[data-pg="ws"] #page{height:100%}
 .sheet,.cpal{transition-duration:.3s}
 .menu,.tip,.dp{transition-duration:.18s}
 @media (prefers-reduced-motion:reduce){.enter .rise,.enter .rf,.enter .tl-bar,.trk>i b,.trk .head,.wl-card,.fresh,.drawer{animation-duration:.01ms;animation-delay:0s}}
+
+/* ===== polish layer =====
+   Small finishing touches on top of the speed layer: steadier numerals, tidier wrapping,
+   press feedback on rows and nav, softer text selection, and no sticky hover lift on touch screens. */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:96px}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+p,.muted,.tx{text-wrap:pretty}
+::selection{background:rgba(64,86,160,.2)}
+html[data-theme="dark"] ::selection{background:rgba(150,170,255,.3)}
+button,[role="button"],select,summary,label.sw{touch-action:manipulation}
+
+/* one-line fields end in an ellipsis instead of cutting the last letter */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),select{text-overflow:ellipsis}
+
+/* a press you can feel, where a hover lift already exists */
+.prow,.glass-row,.sidenav button{transition-timing-function:var(--ease-out)}
+.prow:active{transform:translateY(0) scale(.992);box-shadow:var(--sh-1);transition-duration:.08s}
+.glass-row:active{transform:scale(.985);transition-duration:.08s}
+.sidenav button:active{transform:scale(.94);transition-duration:.08s}
+
+/* touch screens have no hover: never leave a card lifted after a tap */
+@media (hover:none){.prow:hover,.glass-row:hover,.tm-c:hover{transform:none}}
+
+html[data-motion="reduced"] .prow:active,html[data-motion="reduced"] .glass-row:active,html[data-motion="reduced"] .sidenav button:active{transform:none}
 /* ===== ad hoc tasks ===== */
 .oc0{--oh:330}.oc1{--oh:215}.oc2{--oh:155}.oc3{--oh:28}.oc4{--oh:265}.oc5{--oh:190}.oc6{--oh:48}.oc7{--oh:95}.oc8{--oh:5}.oc9{--oh:240}
 .oc-x{--oh:0;--os:0%}
