@@ -1449,6 +1449,51 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 @media (hover:none){.prow:hover,.glass-row:hover,.tm-c:hover{transform:none}}
 
 html[data-motion="reduced"] .prow:active,html[data-motion="reduced"] .glass-row:active,html[data-motion="reduced"] .sidenav button:active{transform:none}
+
+/* ===== roles and responsibilities matrix ===== */
+.rr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:2px 0 18px}
+.rr-add{display:flex;align-items:center;gap:8px}
+.rr-add .field{width:clamp(150px,16vw,210px)}
+.rr-cp{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rr-sc{overflow-x:auto;margin:0 -6px;padding:0 6px 4px;scrollbar-width:thin}
+.rr{width:100%;min-width:520px;border-collapse:separate;border-spacing:0}
+.rr th,.rr td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:center}
+.rr thead th{padding-top:2px;border-bottom:1px solid var(--line-2);font-weight:500;vertical-align:bottom}
+.rr tbody tr:last-child th,.rr tbody tr:last-child td{border-bottom:0}
+.rr .rr-a{text-align:left;min-width:220px;width:34%;font-weight:400}
+.rr-h{color:var(--mute);font-size:13px;padding-left:16px!important}
+.rr-p{min-width:116px}
+.rr-pn{position:relative}
+.rr-pn .rr-in{font-weight:600;text-align:center;padding-right:26px;padding-left:26px}
+.rr-role{color:var(--mute);font-size:13px;text-align:center}
+.rr-in{width:100%;min-width:0;border:0;border-radius:10px;background:transparent;padding:7px 10px;font:inherit;color:inherit;transition:background .18s var(--ease-out),box-shadow .18s var(--ease-out)}
+.rr-in::placeholder{color:var(--faint)}
+.rr-in:hover{background:var(--well)}
+.rr-in:focus{outline:none;background:var(--well-2);box-shadow:0 0 0 2px var(--line-2)}
+.rr-rm{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--faint);opacity:0;transition:opacity .18s var(--ease-out),background .18s var(--ease-out),color .18s var(--ease-out)}
+.rr-pn .rr-rm{position:absolute;right:0;top:50%;margin-top:-13px}
+.rr tr:hover .rr-rm,.rr th:hover .rr-rm,.rr-rm:focus-visible{opacity:1}
+.rr-rm:hover{background:var(--well-2);color:var(--ink)}
+@media (hover:none){.rr-rm{opacity:1}}
+.rr-c{display:inline-grid;place-items:center;width:40px;height:34px;border-radius:11px;background:var(--well);color:var(--ink-2);font:600 14px var(--font);transition:background .18s var(--ease-out),color .18s var(--ease-out),transform .12s var(--ease-out)}
+.rr-c:hover{background:var(--well-2)}
+.rr-c:active{transform:scale(.9)}
+.rr-c.k-R{background:var(--ink);color:var(--on-ink)}
+.rr-c.k-A{background:var(--a-bg);color:var(--a-fg)}
+.rr-c.k-C{background:var(--b-bg);color:var(--b-fg)}
+.rr-c.k-I{background:var(--n-bg);color:var(--n-fg)}
+.rr-c.sm{width:24px;height:24px;border-radius:8px;font-size:12px;margin-right:7px;vertical-align:middle;pointer-events:none}
+.rr-k{width:96px;text-align:left!important}
+.rr-ck{display:inline-block;padding:3px 9px;border-radius:999px;font:500 12px var(--font);white-space:nowrap}
+.rr-ck.ok{background:var(--g-bg);color:var(--g-fg)}
+.rr-ck.warn{background:var(--a-bg);color:var(--a-fg)}
+.rr-x{width:34px}
+.rr-lg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:16px 4px 2px;color:var(--ink-2);font-size:13px}
+.rr-lg small{flex-basis:100%;color:var(--mute);font-size:13px}
+.rr-hint{margin:14px 4px 0}
+@media (max-width:640px){.rr-add{flex:1 1 100%}.rr-add .field{flex:1;width:auto}.rr-cp{flex:1 1 100%;justify-content:stretch}.rr-cp .btn{flex:1}}
+@media (prefers-reduced-motion:reduce){.rr-c,.rr-in,.rr-rm{transition:none}}
+@media (max-width:640px){.rr .rr-a{min-width:150px;width:auto}.rr-p{min-width:104px}.rr{min-width:0}}
 /* ===== ad hoc tasks ===== */
 .oc0{--oh:330}.oc1{--oh:215}.oc2{--oh:155}.oc3{--oh:28}.oc4{--oh:265}.oc5{--oh:190}.oc6{--oh:48}.oc7{--oh:95}.oc8{--oh:5}.oc9{--oh:240}
 .oc-x{--oh:0;--os:0%}
@@ -1742,7 +1787,7 @@ try{S=JSON.parse(localStorage.getItem(LK))}catch(e){}
 const UPD=[];
 function upd(){UPD.forEach(u=>{const p=S.projects.find(x=>u.n.includes(x.name));if(!p)return;p.name=u.n[1];p.stage=u.stage;p.rg=u.rg;p.rgw=u.rgw;p.asof='19 Nov 2026 (historical – not re-verified)';if(!p.desc)p.desc=u.desc;p.ph=u.ph.split(',').map(s=>({s,o:'TBD'}));p.hl=u.hl.join('\n');p.bk=u.bk.join('\n');p.act=u.act.map(t=>({id:uid(),t,o:'TBD'}));u.rk.forEach(([title,desc])=>{if(!p.risks.some(r=>r.title==title))p.risks.push({id:uid(),title,desc,sev:'TBD',owner:'TBD',mit:'TBD',status:'Open',due:''})});p.ms.forEach((m,i)=>m.tasks.forEach((t,j)=>{const k=u.tk[(i+1)+'.'+(j+1)];if(!k)return;if(k[0]&&t.st=='Not Started'){t.st=k[0];if(k[0]=='Completed')t.pr=100}if(!t.rm)t.rm=k[1];if(k[2]&&!t.blk)t.blk=k[2]}))});const r=x=>{const i=UPD.findIndex(u=>u.n.includes(x.name));return i<0?99:i};S.projects.sort((a,b)=>r(a)-r(b))}
 const fix=()=>{if(!S||!Array.isArray(S.projects))S=seed();S.templates=S.templates||[];S.owners=S.owners||[];S.adhoc=S.adhoc||[];if(TEAM&&!S.tm){S.tm=1;if(!S.owners.length)S.owners=TEAM0.map((n,i)=>({name:n,on:true,c:i}));setTimeout(persist,50)}S.owners.forEach((o,i)=>{if(o.c==null)o.c=i%OC});if(S.me===undefined)S.me='';S.mail=S.mail||{intro:'',sel:{}};S.mail.sel=S.mail.sel||{};S.motion=S.motion||'full';S.theme=S.theme||'system';
- S.projects.forEach(p=>{p.ms=p.ms||[];p.risks=p.risks||[];p.wu=p.wu||{};p.rep=p.rep||{prog:1,key:1,up:1,next:1,blk:1,dec:1};p.bc=p.bc||{};p.dec=p.dec||[];p.gates=p.gates||[];p.rt=p.rt||'';p.ms.forEach(m=>m.tasks.forEach(t=>{const e=t.re||t.pe;if(!t.bl&&e)t.bl=e;t.sl=t.sl||0}))});
+ S.projects.forEach(p=>{p.ms=p.ms||[];p.risks=p.risks||[];p.wu=p.wu||{};p.rep=p.rep||{prog:1,key:1,up:1,next:1,blk:1,dec:1};p.bc=p.bc||{};p.dec=p.dec||[];p.gates=p.gates||[];p.rr=p.rr||{pe:[],rw:[]};p.rt=p.rt||'';p.ms.forEach(m=>m.tasks.forEach(t=>{const e=t.re||t.pe;if(!t.bl&&e)t.bl=e;t.sl=t.sl||0}))});
  if(TEAM){S.v2=S.v3=1}
  if(!S.v2){const SN=[];S.projects.forEach(p=>{if(!p.ms.length&&SN.includes(p.name))p.ms=fromTpl(mk9())});S.v2=1;setTimeout(persist,50)}
  if(!S.v3){upd();S.v3=1;setTimeout(persist,50)}
@@ -2037,7 +2082,7 @@ addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(pl
 if(document.fonts)document.fonts.ready.then(placeInd);
 /* routing */
 const hashOf=()=>({dash:'overview',proj:'projects',adhoc:'adhoc',rep:'report',tpl:'templates',set:'prefs',guide:'guide',rev:'review',te:'template-'+V.tid,ws:'project-'+V.pid+(V.tab&&V.tab!='status'?'-'+V.tab:'')})[V.pg];
-function fromHash(){const h=location.hash.slice(1),m=h.match(/^project-([a-z0-9]+)(?:-(status|plan|time|value|gov|risks))?$/),t=h.match(/^template-([a-z0-9]+)$/),map={overview:'dash',projects:'proj',adhoc:'adhoc',report:'rep',templates:'tpl',prefs:'set',guide:'guide',review:'rev'};
+function fromHash(){const h=location.hash.slice(1),m=h.match(/^project-([a-z0-9]+)(?:-(status|plan|time|value|gov|risks|roles))?$/),t=h.match(/^template-([a-z0-9]+)$/),map={overview:'dash',projects:'proj',adhoc:'adhoc',report:'rep',templates:'tpl',prefs:'set',guide:'guide',review:'rev'};
  if(m&&P(m[1])){V.pg='ws';V.pid=m[1];V.tab=m[2]||'status'}else if(t&&S.templates.some(x=>x.id==t[1])){V.pg='te';V.tid=t[1]}else if(map[h])V.pg=map[h];else V.pg='dash';V.h=h}
 function go(pg,pid,tab,after){closeMenu();hideTip(true);const same=P3(V.pg)&&P3(pg);const run=()=>{V.dt=null;V.pg=pg;if(pg=='ws'){if(pid)V.pid=pid;V.tab=tab||'status'}if(pg=='te'&&pid){V.tid=pid;Object.keys(V.open).forEach(k=>{if(k.startsWith('te_'))delete V.open[k]})}V.h=hashOf();try{location.hash=V.h}catch(e){}paint(same?'sel':'nav');scrollTo(0,0);if(after)after()};const el=$('#page');if(el&&!calm()&&!same){el.classList.add('leave');setTimeout(run,90)}else run()}
 addEventListener('hashchange',()=>{if(location.hash.slice(1)!==V.h){fromHash();paint('nav');scrollTo(0,0)}});
@@ -2117,14 +2162,49 @@ const saveTpl=id=>{const p=P(id);modal('Save as template','Template name'&&[['n'
 const rename=(id,v)=>{const p=P(id);if(v.trim())p.name=v.trim();sv()};
 const setP=(id,k,v,t)=>{const p=P(id);p[k]=v;if(t)touch(p);sv()};
 
+/* ---------- roles matrix ---------- */
+const RRK=['','R','A','C','I'],RRN={R:'Responsible',A:'Accountable',C:'Consulted',I:'Informed'};
+const rrOf=p=>p.rr||(p.rr={pe:[],rw:[]});
+const rrData=p=>{const r=rrOf(p);return{pe:r.pe.filter(x=>x.n.trim()),rw:r.rw.filter(w=>w.t.trim())}};
+const rrCheck=(r,w)=>{const v=r.pe.map(x=>w.c[x.id]||'').filter(Boolean);if(!v.length)return['',''];const a=v.filter(x=>x=='A').length,rs=v.filter(x=>x=='R').length;return a==0?['warn','Needs an A']:a>1?['warn','One A only']:rs==0?['warn','Needs an R']:['ok','Clear']};
+function tRoles(p){const r=rrOf(p),id=p.id,pe=r.pe,rw=r.rw;
+ const bar=`<div class="rr-bar"><div class="rr-add"><input class="field" id="rr-np" list="ow" placeholder="Add a person" aria-label="Add a person" onkeydown="if(event.key=='Enter')rrAddP('${id}',this)"><button type="button" class="btn sm" onclick="rrAddP('${id}',this.previousElementSibling)">${ic('plus',15)}Person</button></div>
+  <div class="rr-add"><input class="field" id="rr-na" placeholder="Add an activity" aria-label="Add an activity" onkeydown="if(event.key=='Enter')rrAddW('${id}',this)"><button type="button" class="btn sm" onclick="rrAddW('${id}',this.previousElementSibling)">${ic('plus',15)}Activity</button></div>
+  ${p.ms.length?`<button type="button" class="btn sm" onclick="rrStages('${id}')">${ic('plus',15)}Rows from plan stages</button>`:''}
+  </div>`;
+ const head=pe.map(x=>`<th scope="col" class="rr-p"><div class="rr-pn"><input class="rr-in" aria-label="Name" list="ow" value="${E(x.n)}" placeholder="Name" onchange="rrP('${id}','${x.id}','n',this.value)"><button type="button" class="rr-rm" aria-label="Remove ${E(x.n||'person')}" onclick="rrDelP('${id}','${x.id}')">${ic('x',14)}</button></div><input class="rr-in rr-role" aria-label="Role of ${E(x.n||'person')}" value="${E(x.r)}" placeholder="Role" onchange="rrP('${id}','${x.id}','r',this.value)"></th>`).join('');
+ const body=rw.map(w=>{const[k,m]=rrCheck(r,w);return `<tr id="rr-${w.id}"><th scope="row" class="rr-a"><input class="rr-in" aria-label="Activity" value="${E(w.t)}" placeholder="Activity" onchange="rrW('${id}','${w.id}',this.value)"></th>${pe.map(x=>{const v=w.c[x.id]||'';return `<td><button type="button" class="rr-c ${v?'k-'+v:''}" aria-label="${E(x.n||'Person')}, ${E(w.t||'activity')}: ${v?RRN[v]:'not set'}. Press to change." onclick="rrC('${id}','${w.id}','${x.id}')">${v}</button></td>`}).join('')}<td class="rr-k">${k?`<span class="rr-ck ${k}">${m}</span>`:''}</td><td class="rr-x"><button type="button" class="rr-rm" aria-label="Remove ${E(w.t||'activity')}" onclick="rrDelW('${id}','${w.id}')">${ic('x',14)}</button></td></tr>`}).join('');
+ const lg=`<div class="rr-lg">${['R','A','C','I'].map(k=>`<span><i class="rr-c k-${k} sm">${k}</i>${RRN[k]}</span>`).join('')}<small>Press a cell to cycle R, A, C, I. Each row should have one A and at least one R.</small></div>`;
+ const tbl=(pe.length||rw.length)?`<div class="rr-sc"><table class="rr" aria-label="Roles and responsibilities"><thead><tr><th scope="col" class="rr-a rr-h">Activity</th>${head}<th class="rr-k" scope="col"><span class="sr">Check</span></th><th class="rr-x" scope="col"><span class="sr">Remove</span></th></tr></thead><tbody>${body}</tbody></table></div>${pe.length&&rw.length?lg:''}${!pe.length?'<p class="muted rr-hint">Add the people on this project to fill the matrix.</p>':!rw.length?'<p class="muted rr-hint">Add an activity, or take one row per plan stage.</p>':''}`:`<div class="empty"><h3>Who does what</h3><p>Add the people on this project, then the activities. Press a cell to mark who is Responsible, Accountable, Consulted or Informed.</p></div>`;
+ return cols(`<section class="card pane c12 rise" style="--i:2"><div class="card-h"><h3>Roles and responsibilities</h3><div class="rr-cp"><button type="button" class="btn sm" onclick="rrCopyX('${id}',this)">${ic('copy',15)}Copy table for Excel</button><button type="button" class="btn primary sm" onclick="rrCopyO('${id}',this)">${ic('copy',15)}Copy table for Outlook</button></div></div>${bar}${tbl}</section>`,'g12')}
+const rrFocus=s=>setTimeout(()=>{const e=document.querySelector(s);e&&e.focus()},90);
+const rrAddP=(pid,el)=>{const v=el.value.trim();if(!v)return;const p=P(pid),r=rrOf(p);if(r.pe.some(x=>x.n.trim().toLowerCase()==v.toLowerCase())){toast('Already in the matrix');return}r.pe.push({id:uid(),n:v,r:''});touch(p);sv();rrFocus('#rr-np')};
+const rrAddW=(pid,el)=>{const v=el.value.trim();if(!v)return;const p=P(pid);rrOf(p).rw.push({id:uid(),t:v,c:{}});touch(p);sv();rrFocus('#rr-na')};
+const rrStages=pid=>{const p=P(pid),r=rrOf(p);let n=0;p.ms.forEach(m=>{if(!r.rw.some(w=>w.t==m.name)){r.rw.push({id:uid(),t:m.name,c:{}});n++}});if(!n){toast('Every stage is already a row');return}touch(p);sv();toast(n+(n>1?' stages':' stage')+' added')};
+const rrP=(pid,id,k,v)=>{const p=P(pid),x=rrOf(p).pe.find(y=>y.id==id);if(!x)return;x[k]=v.trim();touch(p);sv()};
+const rrW=(pid,id,v)=>{const p=P(pid),w=rrOf(p).rw.find(y=>y.id==id);if(!w)return;w.t=v.trim();touch(p);sv()};
+const rrC=(pid,wid,xid)=>{const p=P(pid),w=rrOf(p).rw.find(y=>y.id==wid);if(!w)return;const nx=RRK[(RRK.indexOf(w.c[xid]||'')+1)%RRK.length];if(nx)w.c[xid]=nx;else delete w.c[xid];touch(p);sv()};
+const rrDelP=(pid,id)=>{const p=P(pid),r=rrOf(p);del(()=>{r.pe=r.pe.filter(x=>x.id!=id);r.rw.forEach(w=>{delete w.c[id]});touch(p)},'Person removed')};
+const rrDelW=(pid,id)=>{const p=P(pid),r=rrOf(p);del(()=>{r.rw=r.rw.filter(w=>w.id!=id);touch(p)},'Activity removed','rr-'+id)};
+function rrHTML(p){const{pe,rw}=rrData(p),role=pe.some(x=>x.r.trim()),n=pe.length+1;
+ const W='font-family:Calibri,Arial,sans-serif;font-size:13px;color:#1b2440;',td=W+'border:1px solid #d5dbec;padding:6px 10px;',hd=td+'background:#e9edf8;font-weight:bold;',F={R:['#1b2a52','#ffffff'],A:['#fde3bd','#7a3a00'],C:['#dbe6ff','#1b2a52'],I:['#eef1f8','#4a5574']};
+ const cell=v=>v?`<td bgcolor="${F[v][0]}" style="${td}background:${F[v][0]};color:${F[v][1]};font-weight:bold;text-align:center">${v}</td>`:`<td style="${td}text-align:center">&nbsp;</td>`;
+ return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td colspan="${n}" style="${W}font-size:15px;font-weight:bold;padding:0 0 8px">Roles and responsibilities · ${E(p.name)}</td></tr><tr><td style="${hd}">Activity</td>${pe.map(x=>`<td style="${hd}text-align:center">${E(x.n)}</td>`).join('')}</tr>${role?`<tr><td style="${td}color:#6b7491">Role</td>${pe.map(x=>`<td style="${td}color:#6b7491;text-align:center">${E(x.r)}</td>`).join('')}</tr>`:''}${rw.map(w=>`<tr><td style="${td}">${E(w.t)}</td>${pe.map(x=>cell(w.c[x.id]||'')).join('')}</tr>`).join('')}<tr><td colspan="${n}" style="${W}padding:8px 0 0;color:#6b7491;font-size:12px">R = Responsible · A = Accountable · C = Consulted · I = Informed</td></tr></table>`}
+function rrTSV(p){const{pe,rw}=rrData(p),rows=[['Activity',...pe.map(x=>x.n)]];if(pe.some(x=>x.r.trim()))rows.push(['Role',...pe.map(x=>x.r)]);rw.forEach(w=>rows.push([w.t,...pe.map(x=>w.c[x.id]||'')]));rows.push(['R = Responsible, A = Accountable, C = Consulted, I = Informed']);return rows.map(r=>r.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')}
+const rrReady=p=>{const{pe,rw}=rrData(p);if(pe.length&&rw.length)return true;toast('Add at least one person and one activity first');return false};
+const rrCopyO=async(pid,b)=>{const p=P(pid);if(rrReady(p))await cpx(rrHTML(p),b)};
+async function rrCopyX(pid,b){const p=P(pid);if(!rrReady(p))return;const t=rrTSV(p);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ if(!ok){toast('Copy was blocked. Try again from this page.');return}toast('Copied. Paste it into Excel.');if(b){const h=b.innerHTML;b.classList.add('ok');b.innerHTML=ic('check',15)+'Copied';setTimeout(()=>{b.classList.remove('ok');b.innerHTML=h},1700)}}
+/* ---------- end roles matrix ---------- */
+
 /* ---------- Project workspace ---------- */
-function wsPane(p){const tabs=[['status','Status'],['plan','Plan'],['time','Timeline'],['value','Value'],['gov','Governance'],['risks','Risks']],f=fcst(p),ds=decs(p).length,bo=p.bo&&p.bo!='TBD'?p.bo:'',late=f&&p.target&&f>p.target;
+function wsPane(p){const tabs=[['status','Status'],['plan','Plan'],['time','Timeline'],['value','Value'],['gov','Governance'],['risks','Risks'],['roles','Roles']],f=fcst(p),ds=decs(p).length,bo=p.bo&&p.bo!='TBD'?p.bo:'',late=f&&p.target&&f>p.target;
  return `<div class="pd" id="dpb"><header class="pd-h"><button type="button" class="pd-back" onclick="backL()">${ic('left',16)}<span>Projects</span></button>
   <input class="title-in" aria-label="Project name" value="${E(p.name)}" onchange="rename('${p.id}',this.value)">
   <div class="pd-bar"><div class="pd-m"><div><small>Status</small>${pill(prag(p))}</div><div><small>${late?'Plan ends':'Target'}</small><b class="${late?'warn':''}">${late?fd(f):p.target?fd(p.target):'Not set'}</b></div>${p.arch?'<div><small>State</small><b>Archived</b></div>':''}<div class="own"><span class="av" aria-hidden="true">${E((bo||'?')[0].toUpperCase())}</span><div><small>Owner</small><b>${bo?E(bo):'Not set'}</b></div></div></div>
   <div class="actions"><button class="btn primary" onclick="cpc('${p.id}',this)">${ic('copy',17)}Copy for Outlook</button><button class="btn" onclick="revOne('${p.id}')">${ic('play',16)}Review</button><button class="btn icon-only" aria-label="More actions" onclick="openMenu(event,'proj','${p.id}')">${ic('more',18)}</button></div></div></header>
   <nav class="tabs2" aria-label="Project sections">${tabs.map(([k,l])=>`<button type="button" class="${V.tab==k?'on':''}" aria-current="${V.tab==k?'page':'false'}" onclick="setTab('${k}')">${l}${k=='gov'&&ds?`<sup class="cnt" aria-label="${ds} open decisions">${ds}</sup>`:''}</button>`).join('')}</nav>
-  <div class="pd-s" id="dps"><div id="tabbody">${({status:tStatus,plan:tPlan,time:tTime,value:tValue,gov:tGov,risks:tRisks}[V.tab]||tStatus)(p)}</div></div></div>`}
+  <div class="pd-s" id="dps"><div id="tabbody">${({status:tStatus,plan:tPlan,time:tTime,value:tValue,gov:tGov,risks:tRisks,roles:tRoles}[V.tab]||tStatus)(p)}</div></div></div>`}
 const ring=v=>{const c=2*Math.PI*34;return `<svg class="ring" width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="${Math.round(v)} percent"><circle class="rb" cx="42" cy="42" r="34"/><circle class="rf" cx="42" cy="42" r="34" style="--c:${c};stroke-dasharray:${c};stroke-dashoffset:${c*(1-v/100)}"/></svg>`};
 function tStatus(p){const id=p.id,g=prag(p),a=allT(p),dn=a.filter(x=>x.t.st=='Completed').length,c=curM(p),n=nxtM(p),tb=allT(p).filter(x=>x.t.blk&&x.t.st!='Completed');
  const F=(k,l,ph,t,cls)=>`<label class="fld ${cls||''}"><span>${l}</span><input class="field" placeholder="${ph||''}" value="${E(p[k])}" onchange="setP('${id}','${k}',this.value,${t?1:0})"></label>`;
