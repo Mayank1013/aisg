@@ -1456,7 +1456,21 @@ html[data-motion="reduced"] .prow:active,html[data-motion="reduced"] .glass-row:
 .rr th,.rr td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:left}
 .rr thead th{padding:2px 8px 8px 18px;border-bottom:1px solid var(--line-2);font-weight:500;font-size:13px;color:var(--mute)}
 .rr tbody tr:last-child td{border-bottom:0}
-.rr td:first-child,.rr th:first-child{width:42%}
+.rr th.c-n,.rr td.c-n{width:38%}
+.rr thead th[draggable]{cursor:grab;transition:box-shadow .18s var(--ease-out),opacity .18s var(--ease-out)}
+.rr-th{display:inline-flex;align-items:center;gap:4px}
+.rrc{display:grid;place-items:center;width:22px;height:24px;border-radius:7px;color:var(--faint);opacity:0;transition:opacity .2s var(--ease-out)}
+.rr thead th:hover .rrc,.rrc:focus-visible{opacity:1}
+.rr .rr-g{width:28px;padding:6px 0 6px 2px}
+.rr thead .rr-g{padding:2px 0 8px 2px}
+.rrg{display:grid;place-items:center;width:26px;height:30px;border-radius:8px;color:var(--faint);cursor:grab;opacity:0;transition:opacity .2s var(--ease-out)}
+.rr tr:hover .rrg,.rrg:focus-visible{opacity:1}
+.rrg:focus-visible,.rrc:focus-visible{outline:0;box-shadow:0 0 0 2px var(--iris)}
+@media (hover:none){.rrg,.rrc{opacity:.5}}
+.rr tbody tr.dragging,.rr th.dragging{opacity:.45}
+.rr tbody tr.drop-before td{box-shadow:inset 0 2px 0 var(--iris)}
+.rr tbody tr.drop-after td{box-shadow:inset 0 -2px 0 var(--iris)}
+.rr th.drop-in{box-shadow:inset 0 0 0 2px var(--iris);border-radius:10px}
 .rr-in{width:100%;min-width:0;border:0;border-radius:10px;background:transparent;padding:8px 10px;font:inherit;color:inherit;transition:background .18s var(--ease-out),box-shadow .18s var(--ease-out)}
 .rr-in::placeholder{color:var(--faint)}
 .rr-in:hover{background:var(--well)}
@@ -1467,8 +1481,8 @@ html[data-motion="reduced"] .prow:active,html[data-motion="reduced"] .glass-row:
 .rr-rm:hover{background:var(--well-2);color:var(--ink)}
 @media (hover:none){.rr-rm{opacity:1}}
 .rr-add{margin-top:14px}
-@media (max-width:640px){.rr td:first-child,.rr th:first-child{width:auto}.rr-in{min-width:110px}}
-@media (prefers-reduced-motion:reduce){.rr-in,.rr-rm{transition:none}}
+@media (max-width:640px){.rr th.c-n,.rr td.c-n{width:auto}.rr-in{min-width:110px}}
+@media (prefers-reduced-motion:reduce){.rr-in,.rr-rm,.rrg,.rrc{transition:none}}
 .wl-err{min-height:20px;margin-top:10px;font-size:14px;color:var(--r-fg)}
 .wl-card .btn:not(.primary){background:var(--well);box-shadow:none}
 /* ===== ad hoc tasks ===== */
@@ -2144,19 +2158,36 @@ const setP=(id,k,v,t)=>{const p=P(id);p[k]=v;if(t)touch(p);sv()};
 /* ---------- roles matrix ---------- */
 const rrOf=p=>p.rr||(p.rr={pe:[],rw:[]});
 const rrRows=p=>rrOf(p).pe.filter(x=>x.n.trim()||x.r.trim());
-function tRoles(p){const id=p.id,pe=rrOf(p).pe;
- const rows=pe.map(x=>`<tr id="rr-${x.id}"><td><input class="rr-in" aria-label="Name" list="ow" value="${E(x.n)}" placeholder="Add name" onchange="rrP('${id}','${x.id}','n',this.value)"></td><td><input class="rr-in" aria-label="Role of ${E(x.n||'this person')}" value="${E(x.r)}" placeholder="Role" onchange="rrP('${id}','${x.id}','r',this.value)" onkeydown="rrKey(event,'${id}','${x.id}')"></td><td class="rr-x"><button type="button" class="rr-rm" aria-label="Remove ${E(x.n||'this row')}" onclick="rrDel('${id}','${x.id}')">${ic('x',14)}</button></td></tr>`).join('');
+const RRL={n:'Name',r:'Role'};
+const rrCo=p=>{const c=rrOf(p).co;return Array.isArray(c)&&c.length==2&&c.includes('n')&&c.includes('r')?c:['n','r']};
+function tRoles(p){const id=p.id,pe=rrOf(p).pe,co=rrCo(p),lastK=co[1];
+ const cell=(x,k)=>{const kd=lastK==k?` onkeydown="rrKey(event,'${id}','${x.id}','${k}')"`:'';return k=='n'
+  ?`<td class="c-n" data-c="n"><input class="rr-in" aria-label="Name" list="ow" value="${E(x.n)}" placeholder="Add name" onchange="rrP('${id}','${x.id}','n',this.value)"${kd}></td>`
+  :`<td class="c-r" data-c="r"><input class="rr-in" aria-label="Role of ${E(x.n||'this person')}" value="${E(x.r)}" placeholder="Role" onchange="rrP('${id}','${x.id}','r',this.value)"${kd}></td>`};
+ const rows=pe.map(x=>`<tr id="rr-${x.id}" data-r="${x.id}"><td class="rr-g"><span class="rrg" id="rrg-${x.id}" role="button" tabindex="0" title="Drag to reorder" aria-label="Reorder row. Drag, or press Up or Down arrow" onkeydown="rrRowKey(event,'${id}','${x.id}')">${ic('grip',16)}</span></td>${co.map(k=>cell(x,k)).join('')}<td class="rr-x"><button type="button" class="rr-rm" aria-label="Remove ${E(x.n||'this row')}" onclick="rrDel('${id}','${x.id}')">${ic('x',14)}</button></td></tr>`).join('');
+ const th=k=>`<th scope="col" class="c-${k}" data-c="${k}" draggable="true" title="Drag to reorder column"><span class="rr-th">${RRL[k]}<span class="rrc" id="rrc-${k}" role="button" tabindex="0" aria-label="Move ${RRL[k]} column. Press Left or Right arrow" onkeydown="rrColKey(event,'${id}','${k}')">${ic('grip',14)}</span></span></th>`;
  return cols(`<section class="card pane c12 rise" style="--i:2"><div class="card-h"><h3>Roles</h3><button type="button" class="btn primary sm" onclick="rrCopy('${id}',this)">${ic('copy',15)}Copy table</button></div>
-  ${pe.length?`<div class="rr-sc"><table class="rr" aria-label="Roles"><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th class="rr-x" scope="col"><span class="sr">Remove</span></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty"><h3>Who is on this project?</h3><p>List each person and their role, then copy the table into Excel or Outlook.</p></div>`}
+  ${pe.length?`<div class="rr-sc"><table class="rr" data-p="${id}" aria-label="Roles"><thead><tr><th class="rr-g" scope="col"><span class="sr">Reorder</span></th>${co.map(th).join('')}<th class="rr-x" scope="col"><span class="sr">Remove</span></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty"><h3>Who is on this project?</h3><p>List each person and their role, then copy the table into Excel or Outlook.</p></div>`}
   <div class="rr-add"><button type="button" class="btn sm" onclick="rrAdd('${id}')">${ic('plus',15)}Add person</button></div></section>`,'g12')}
 const rrFocus=s=>setTimeout(()=>{const e=document.querySelector(s);e&&e.focus()},90);
 const rrAdd=pid=>{const p=P(pid),x={id:uid(),n:'',r:''};rrOf(p).pe.push(x);touch(p);sv();rrFocus('#rr-'+x.id+' input')};
 const rrP=(pid,id,k,v)=>{const p=P(pid),x=rrOf(p).pe.find(y=>y.id==id);if(!x)return;x[k]=v.trim();touch(p);sv()};
-const rrKey=(e,pid,id)=>{if(e.key!='Enter')return;e.preventDefault();const p=P(pid),pe=rrOf(p).pe,x=pe.find(y=>y.id==id);if(!x)return;x.r=e.target.value.trim();if(pe[pe.length-1]===x&&x.n.trim())rrAdd(pid);else{sv();const n=pe[pe.indexOf(x)+1];if(n)rrFocus('#rr-'+n.id+' input')}};
+const rrKey=(e,pid,id,k)=>{if(e.key!='Enter')return;e.preventDefault();const p=P(pid),pe=rrOf(p).pe,x=pe.find(y=>y.id==id);if(!x)return;x[k]=e.target.value.trim();if(pe[pe.length-1]===x&&x.n.trim())rrAdd(pid);else{sv();const n=pe[pe.indexOf(x)+1];if(n)rrFocus('#rr-'+n.id+' input')}};
 const rrDel=(pid,id)=>{const p=P(pid),r=rrOf(p);del(()=>{r.pe=r.pe.filter(x=>x.id!=id);touch(p)},'Row removed','rr-'+id)};
-function rrHTML(p){const W='font-family:Calibri,Arial,sans-serif;font-size:13px;color:#1b2440;',td=W+'border:1px solid #d5dbec;padding:6px 12px;',hd=td+'background:#e9edf8;font-weight:bold;';
- return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td bgcolor="#e9edf8" style="${hd}">Name</td><td bgcolor="#e9edf8" style="${hd}">Role</td></tr>${rrRows(p).map(x=>`<tr><td style="${td}">${E(x.n||'TBD')}</td><td style="${td}">${E(x.r)}</td></tr>`).join('')}</table>`}
-const rrTSV=p=>[['Name','Role'],...rrRows(p).map(x=>[x.n||'TBD',x.r])].map(r=>r.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
+/* reorder rows and columns */
+function rrMove(pid,id,ref,after){const p=P(pid),L=rrOf(p).pe,i=L.findIndex(x=>x.id==id);if(i<0||id==ref)return false;const x=L.splice(i,1)[0],j=L.findIndex(y=>y.id==ref);if(j<0){L.splice(i,0,x);return false}L.splice(after?j+1:j,0,x);touch(p);sv();return true}
+function rrRowKey(e,pid,id){if(e.key!='ArrowUp'&&e.key!='ArrowDown')return;e.preventDefault();const L=rrOf(P(pid)).pe,i=L.findIndex(x=>x.id==id),j=i+(e.key=='ArrowUp'?-1:1);if(i<0||j<0||j>=L.length)return;rrMove(pid,id,L[j].id,j>i);setTimeout(()=>{const g=$('#rrg-'+id);g&&g.focus({preventScroll:true})},30)}
+function rrColMove(pid,c,ref){const p=P(pid),o=rrCo(p).slice(),i=o.indexOf(c),j=o.indexOf(ref);if(i<0||j<0||i==j)return false;o.splice(i,1);o.splice(j,0,c);rrOf(p).co=o;touch(p);sv();return true}
+function rrColKey(e,pid,c){if(e.key!='ArrowLeft'&&e.key!='ArrowRight')return;e.preventDefault();const o=rrCo(P(pid)),i=o.indexOf(c),j=i+(e.key=='ArrowLeft'?-1:1);if(j<0||j>1)return;rrColMove(pid,c,o[j]);setTimeout(()=>{const g=$('#rrc-'+c);g&&g.focus({preventScroll:true})},30)}
+let rrD=null,rrC=null;
+document.addEventListener('pointerdown',e=>{$$('.rr tbody tr[draggable]').forEach(r=>r.removeAttribute('draggable'));const g=e.target.closest&&e.target.closest('.rr .rrg');if(g)g.closest('tr').setAttribute('draggable','true')});
+document.addEventListener('dragstart',e=>{const t=e.target;if(!t.closest)return;const r=t.closest('.rr tbody tr[draggable]');if(r){rrD=r.dataset.r;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',rrD);setTimeout(()=>r.classList.add('dragging'),0);return}const h=t.closest('.rr th[draggable]');if(h){rrC=h.dataset.c;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',rrC);setTimeout(()=>h.classList.add('dragging'),0)}});
+document.addEventListener('dragover',e=>{if(rrD){const r=e.target.closest&&e.target.closest('.rr tbody tr');clearDrop();if(r&&r.dataset.r!=rrD){e.preventDefault();const b=r.getBoundingClientRect();r.classList.add(e.clientY<b.top+b.height/2?'drop-before':'drop-after')}}else if(rrC){const c=e.target.closest&&e.target.closest('.rr [data-c]');clearDrop();if(c&&c.dataset.c!=rrC){e.preventDefault();const th=c.closest('.rr').querySelector('th[data-c="'+c.dataset.c+'"]');th&&th.classList.add('drop-in')}}});
+document.addEventListener('drop',e=>{if(rrD){const r=e.target.closest&&e.target.closest('.rr tbody tr');if(r&&r.dataset.r!=rrD){e.preventDefault();const b=r.getBoundingClientRect(),after=e.clientY>=b.top+b.height/2,id=rrD,pid=r.closest('.rr').dataset.p;rrD=null;clearDrop();rrMove(pid,id,r.dataset.r,after)}}else if(rrC){const c=e.target.closest&&e.target.closest('.rr [data-c]');if(c&&c.dataset.c!=rrC){e.preventDefault();const k=rrC,pid=c.closest('.rr').dataset.p;rrC=null;clearDrop();rrColMove(pid,k,c.dataset.c)}}});
+document.addEventListener('dragend',()=>{rrD=null;rrC=null;clearDrop();$$('.rr .dragging').forEach(x=>x.classList.remove('dragging'))});
+function rrHTML(p){const co=rrCo(p),W='font-family:Calibri,Arial,sans-serif;font-size:13px;color:#1b2440;',td=W+'border:1px solid #d5dbec;padding:6px 12px;',hd=td+'background:#e9edf8;font-weight:bold;';
+ return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>${co.map(k=>`<td bgcolor="#e9edf8" style="${hd}">${RRL[k]}</td>`).join('')}</tr>${rrRows(p).map(x=>`<tr>${co.map(k=>`<td style="${td}">${E(k=='n'?(x.n||'TBD'):x.r)}</td>`).join('')}</tr>`).join('')}</table>`}
+const rrTSV=p=>{const co=rrCo(p);return [co.map(k=>RRL[k]),...rrRows(p).map(x=>co.map(k=>k=='n'?(x.n||'TBD'):x.r))].map(r=>r.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')};
 async function rrCopy(pid,b){const p=P(pid);if(!rrRows(p).length){toast('Add a person first');return}await cpx(rrHTML(p),b,'Copied. Paste it into Excel or Outlook.',rrTSV(p))}
 /* ---------- end roles matrix ---------- */
 
