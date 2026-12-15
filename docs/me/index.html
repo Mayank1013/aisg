@@ -1590,6 +1590,34 @@ html[data-motion="reduced"] .prow:active,html[data-motion="reduced"] .glass-row:
 .tm-k{font-size:12.5px;color:var(--mute);white-space:nowrap}
 .sheet .tm-a{display:flex;flex-direction:row;grid-template-columns:none;gap:10px;margin:14px 0 0}.sheet .tm-a .field{flex:1;min-width:0}
 @media (prefers-reduced-motion:reduce){.ah.pop .ah-ck{animation:none}.ah-f:hover,.ah-own:hover{transform:none}}
+</style><style>.pg-goal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-bottom:6px}
+.pg-lab{font-size:12.5px;color:var(--mute);font-weight:550;margin:0 0 6px}
+.pg-note{margin:-6px 0 14px;color:var(--mute);font-size:14px;max-width:70ch}
+.pg-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.pg-step{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px}
+.pg-step:not(:last-child)::after{content:"";position:absolute;top:34px;right:-20px;width:20px;height:2px;background:var(--line-2)}
+.pg-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pg-tag{font-size:12.5px;color:var(--mute);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.pg-name{font-size:30px;font-weight:450;letter-spacing:-.035em;min-height:52px}
+.pg-gname{font-weight:600;font-size:15px}
+.pg-sel{width:auto;min-height:32px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+.pg-sel.k-G{background:var(--g-bg);color:var(--g-fg)}.pg-sel.k-A{background:var(--a-bg);color:var(--a-fg)}.pg-sel.k-R{background:var(--r-bg);color:var(--r-fg)}.pg-sel.k-N{background:var(--n-bg);color:var(--n-fg)}
+.pg-proj{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-well);background:var(--well);text-align:left;transition:background .2s}
+.pg-proj:hover{background:var(--well-2)}.pg-proj small{display:block;color:var(--mute);font-size:12px}.pg-proj b{font-size:14px;font-weight:550}.pg-pct{font-size:22px;letter-spacing:-.03em}
+.pg-blk{display:flex;flex-direction:column;gap:8px}
+.pg-uc{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+.pg-ucr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pg-gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pg-gates .card{display:flex;flex-direction:column;gap:8px}
+.pg-mxc{padding:20px}
+.pg-mx{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:10px 14px;align-items:start}
+.pg-mh{font-weight:600;font-size:15px;padding:0 2px 4px}
+.pg-rl{font-weight:550;font-size:14px;padding-top:11px;color:var(--ink-2)}
+.pg-cl{display:none;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.pg-fnd{display:flex;flex-direction:column;gap:10px}
+.pg-fr{display:grid;grid-template-columns:minmax(0,1fr) 120px 150px auto;gap:10px;align-items:center}
+@media(max-width:1100px){.pg-steps{grid-template-columns:1fr}.pg-step::after{display:none}.pg-gates{grid-template-columns:1fr}.pg-goal{grid-template-columns:1fr}
+ .pg-mx{grid-template-columns:1fr}.pg-mh{display:none}.pg-rl{padding-top:14px;font-size:15px;font-weight:600}.pg-cl{display:block}.pg-fr{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -1598,6 +1626,7 @@ html[data-motion="reduced"] .prow:active,html[data-motion="reduced"] .glass-row:
   <nav id="nav" aria-label="Sections">
     <button data-pg="dash" onclick="go('dash')"><span class="ico" data-ic="home"></span><span class="lb">Overview</span></button>
     <button data-pg="proj" onclick="go('proj')"><span class="ico" data-ic="folder"></span><span class="lb">Projects</span></button>
+    <button data-pg="prog" onclick="go('prog')"><span class="ico" data-ic="prog"></span><span class="lb">Programs</span></button>
     <button data-pg="adhoc" onclick="go('adhoc')"><span class="ico" data-ic="bolt"></span><span class="lb">Ad hoc</span></button>
     <button data-pg="rep" onclick="go('rep')"><span class="ico" data-ic="mail"></span><span class="lb">Report</span></button>
     <button data-pg="tpl" onclick="go('tpl')"><span class="ico" data-ic="layers"></span><span class="lb">Templates</span></button>
@@ -1648,7 +1677,7 @@ shield:'<path d="M12 3.5 5 6v5.5c0 4.2 2.8 7.4 7 9 4.2-1.6 7-4.8 7-9V6l-7-2.5z"/
 sliders:'<path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-.5a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v.5"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',briefcase:'<rect x="3.5" y="7.5" width="17" height="12" rx="3"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/>',spark:'<path d="M11 3.5c.6 4.4 2.4 6.2 6.8 6.8-4.4.6-6.2 2.4-6.8 6.8-.6-4.4-2.4-6.2-6.8-6.8C8.6 9.7 10.4 7.9 11 3.5z"/><path d="M19 15.5v4M17 17.5h4"/>'};
 const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
-IC.guide='<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>';IC.side='<rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M9.5 4.5v15"/>';
+IC.prog='<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>';IC.guide='<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>';IC.side='<rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M9.5 4.5v15"/>';
 const togPin=()=>{S.navPin=!S.navPin;sv()};
 const ST=['Not Started','WIP','Completed','Blocked','On Hold'],SK={'Not Started':'T',WIP:'I',Completed:'D',Blocked:'B','On Hold':'H'},PRI=['Low','Medium','High'];
 const RL={G:'Green',A:'Amber',R:'Red',C:'Complete',N:'Not rated'};
@@ -1762,8 +1791,71 @@ MOUT['Testing & Validation']=MOUT['AI Testing & Validation'];
 MOUT['BOT / AI Development']=MOUT['BOT / AI Development'];
 OUT['Training data preparation']={out:'Prepared training or knowledge data, checked and masked',guide:'Data quality limits what the AI can do. Check coverage and masking before using it.',ph:3};
 const mkAI=()=>TPL_AI_SRC.map(m=>({name:m[0],out:m[1],guide:m[2],tasks:m[3].map(t=>({n:t[0],out:t[1],guide:t[2],ph:t[3]}))}));
+
+/* ---------- VSM pilot plan: calling customers at the 13th month who have already detagged auto-debit ----------
+   Same shape as the AI template: [name, expected output, guidance, phase 0 Req Gathering … 6 Hypercare, -1 none] */
+const TPL_VSM_SRC=[
+['Pilot Scope & Cohort','Signed-off pilot brief: the 13M detagged cohort, the 1,000-case sample, the baseline and the measures','Customers are called after they have already detagged, so the pilot must learn why and bring back what can be brought back.',[
+ ['Decision to run the pilot on 13M detagged customers','Decision recorded with the sponsor','',0],
+ ['Define “detagged” and the 13M list','Written definition: mandate state, date window and the source system that lists these customers','Agree one definition with Persistency before pulling any list.',0],
+ ['Types of detagged customers (from Sanal)','List of cohort types, how each is identified in the data and its rough share of the base','Ask the business first. They know the reasons customers give and the flags that show them.',0],
+ ['Pilot sample of 1,000 cases','Sample rule and the case list, spread across the cohort types','Pick cases so every cohort type is represented, not only the easy ones.',0],
+ ['Baseline and control group','Control definition: customers not called, or the usual process, so results can be compared','Without a comparison group you cannot say the calls caused the result.',0],
+ ['Success measures and thresholds','Metric sheet: contact rate, reason captured, mandates re-registered, premium paid, right handoffs, complaints','Targets are set with the business owners. Do not copy numbers from elsewhere.',0],
+ ['Human-in-the-loop and handoff rules','Rules for what the VSA does alone and when a person takes over','Financial difficulty, complaints and surrender intent go straight to a person.',0],
+ ['Sponsor sign-off on scope','Signed pilot brief','',2]]],
+['Scripts & Call Journeys','Approved script and next action for every cohort type, with a tag for every call outcome','The scripts come from the business. The AI follows them; it does not invent wording.',[
+ ['Collect existing scripts and disclaimers (from Sanal)','Current 13M calling scripts, approved wording and disclaimers','',1],
+ ['Reason list and outcome tags','One reason tag per call, from a fixed list built from what customers say and what the data shows','Data shows likely reasons. The customer confirms the real one on the call.',1],
+ ['Script for each cohort type','One script per cohort: opening, reason questions, objection replies, what may and may not be said, closing','',1],
+ ['Outcome-to-action map','Table: each outcome and the action it triggers (mandate link, payment link, new mandate, handoff, retry, fix contact, opt-out)','',1],
+ ['Call timing, retry and channel rules','Calling windows, retry limits, and when to follow up on WhatsApp or SMS','',1],
+ ['Script and compliance approval','Compliance and business sign-off on every script','Scripts for calls to customers are customer communication. They need compliance review.',2],
+ ['Conversation flows and handoff messages','Approved flows, tone guide and handoff messages','',3]]],
+['Data & Call List','Clean call list of 1,000 cases with the data the VSA needs, plus a test set','Raise access and consent checks early. They usually decide the timeline.',[
+ ['Customer data fields and sources','Field sheet: policy, mandate status, failed debits, bank changes, late payments, recent contacts, complaints','',3],
+ ['Data access and masking','Approved access; personal data masked before it reaches any model or vendor','',3],
+ ['Calling consent and DND check','List cleared for consent and do-not-disturb rules','',3],
+ ['Call list build','Call list of 1,000 cases tagged by cohort type','',3],
+ ['Test set with expected outcomes','Sample calls with the expected reason, outcome and action, kept separate from tuning','Include hard cases: angry, confused, wrong number, and customers who ask for a person.',3],
+ ['Data readiness sign-off','Sign-off from the data owner and the privacy owner','',3]]],
+['VSA Build & Integration','VSA able to call, record the reason and outcome, send links, and hand off','Build in small steps and re-run the test set after every meaningful change.',[
+ ['Voice call setup with approved scripts','VSA calling in the test environment using the scripts','',3],
+ ['Reason and outcome capture','Reason tag and outcome tag saved for every call','',3],
+ ['Mandate and payment links on WhatsApp or SMS','Links sent from the call and their status tracked','',3],
+ ['What-next tracking','Status for each case: outcome, link sent, link opened, mandate re-registered, premium paid','',3],
+ ['Handoff to Persistency / Ops team','Handoff queue with the call summary, owner and response time','',3],
+ ['Proof trail','For every case: recording or transcript, outcome tag, action log with times, system record of mandate or premium','This is what lets the business trust the result.',3],
+ ['Guardrails','Opt-out, calling hours, no promises beyond the script, logging','',3],
+ ['Daily pilot report','Report: calls, contacts, reasons, outcomes, links, mandates, handoffs, complaints','',3]]],
+['Testing & Validation','Test results against the agreed thresholds, with business sign-off','Judge by rates across many test calls, not single passes.',[
+ ['Internal test calls','Test call results and defect list','',4],
+ ['Script and outcome quality check','Scores on the test set: right reason, right tag, right action','',4],
+ ['Safety and failure testing','Findings log: customer abuse, wrong information, wrong number, opt-out, off-topic questions','',4],
+ ['Business review of sample calls (Sanal’s team)','Scored sample of calls reviewed by the business','',4],
+ ['Defect fixes and re-test','Fix log with re-test results','',4],
+ ['Testing sign-off','Signed test report, open risks accepted by owners','',4]]],
+['Go-live Approvals','All approvals recorded, with conditions if any','Bring the scripts, consent checks, test report and proof trail design.',[
+ ['Infosec and TPRM approval','Security and third-party clearance','',5],
+ ['Compliance and risk approval','Sign-off on scripts, consent and calling rules','',5],
+ ['AI Council approval','AI Council decision, with conditions if any','',5],
+ ['Business approval','Sponsor approval to call the 1,000 cases','',5]]],
+['Pilot Run (1,000 cases)','1,000 cases called, every outcome tracked and every handoff reviewed','',[
+ ['Go-live checklist','Completed checklist: call list, scripts, handoff team and reporting ready','',5],
+ ['First small batch','First batch called and reviewed before the rest are released','A small first release limits damage from anything the tests missed.',5],
+ ['Full 1,000-case run','All cases called, with retries on another channel and at another time','',5],
+ ['Review of handoffs and call samples','A person reviews every handoff and a sample of calls','',6],
+ ['Follow-up until links are used','Follow-ups sent until each mandate is re-registered or the case is closed','',6],
+ ['Weekly review with sponsor','Review notes and decisions','',6]]],
+['Result & Decision','Result against the baseline, reasons learned, and a decision on what next','',[
+ ['Result against the baseline','Result: contact rate, reasons, mandates re-registered, 13M premium paid, right handoffs, complaints, versus control','',6],
+ ['Reasons for detagging: what we learned','Summary of reasons by cohort type and what could be fixed earlier','These reasons also show where customers could be reached before they detag.',6],
+ ['Go / no-go on scaling','Decision note with the sponsor','',6],
+ ['Pilot closure and handover','Closure note, with what carries into the next use case','',6]]]
+];
+const mkVSM=()=>TPL_VSM_SRC.map(m=>({name:m[0],out:m[1],guide:m[2],tasks:m[3].map(t=>({n:t[0],out:t[1],guide:t[2],ph:t[3]}))}));
 const mk9=()=>TPL_9_SRC.split('\n').map(l=>{const[i,j]=l.split('=');const o=MOUT[i]||{};return{name:i,out:o.out||'',guide:o.guide||'',tasks:j.split('|').map(n=>{const x=OUT[n]||{};return{n,out:x.out||'',guide:x.guide||'',ph:x.ph==null?-1:x.ph}})}});
-const builtinTpls=()=>[{id:'ai',name:'AI project (default)',ms:mkAI()},{id:'impl',name:'Standard 9 stages (original)',ms:mk9()}];
+const builtinTpls=()=>[{id:'ai',name:'AI project (default)',ms:mkAI()},{id:'impl',name:'Standard 9 stages (original)',ms:mk9()},{id:'vsm',name:'VSM detag call pilot',ms:mkVSM()}];
 
 const T=(n,x={})=>{const o=OUT[n]||{};return{id:uid(),n,spoc:'',st:'Not Started',ps:'',pe:'',re:'',as:'',ae:'',pr:0,rm:'',pri:'Medium',blk:'',crit:false,dep:'',ov:'',why:'',out:x.out!=null?x.out:(o.out||''),guide:x.guide!=null?x.guide:(o.guide||''),ph:x.ph!=null?x.ph:(o.ph!=null?o.ph:-1),dlv:''}};
 const fromTpl=ms=>ms.map(m=>{const o=MOUT[m.name]||{};return{id:uid(),name:m.name,w:'',out:m.out!=null?m.out:(o.out||''),guide:m.guide!=null?m.guide:(o.guide||''),tasks:m.tasks.map(t=>typeof t=='string'?T(t):T(t.n,t))}});
@@ -1778,6 +1870,39 @@ let S,V={pg:'dash',pid:null,tid:null,tab:'status',q:'',arch:0,open:{},det:{},ct:
 try{S=JSON.parse(localStorage.getItem(LK))}catch(e){}
 const UPD=[];
 function upd(){UPD.forEach(u=>{const p=S.projects.find(x=>u.n.includes(x.name));if(!p)return;p.name=u.n[1];p.stage=u.stage;p.rg=u.rg;p.rgw=u.rgw;p.asof='19 Nov 2026 (historical – not re-verified)';if(!p.desc)p.desc=u.desc;p.ph=u.ph.split(',').map(s=>({s,o:'TBD'}));p.hl=u.hl.join('\n');p.bk=u.bk.join('\n');p.act=u.act.map(t=>({id:uid(),t,o:'TBD'}));u.rk.forEach(([title,desc])=>{if(!p.risks.some(r=>r.title==title))p.risks.push({id:uid(),title,desc,sev:'TBD',owner:'TBD',mit:'TBD',status:'Open',due:''})});p.ms.forEach((m,i)=>m.tasks.forEach((t,j)=>{const k=u.tk[(i+1)+'.'+(j+1)];if(!k)return;if(k[0]&&t.st=='Not Started'){t.st=k[0];if(k[0]=='Completed')t.pr=100}if(!t.rm)t.rm=k[1];if(k[2]&&!t.blk)t.blk=k[2]}))});const r=x=>{const i=UPD.findIndex(u=>u.n.includes(x.name));return i<0?99:i};S.projects.sort((a,b)=>r(a)-r(b))}
+/* ---------- Programs: a plan that spans several steps, not tasks ---------- */
+const PST=['Now','Next','Later','Done'],UST=['Proposed','Planned','In progress','Live','Dropped'],FST=['Not started','In progress','Ready'];
+const PSC={Now:'k-G',Next:'k-A',Later:'k-N',Done:'k-G'},UCL={Proposed:'k-N',Planned:'k-A','In progress':'k-A',Live:'k-G',Dropped:'k-N'},GCL={'Not started':'k-N','In review':'k-A',Approved:'k-G',Waived:'k-N',Rejected:'k-R'},FCL={'Not started':'k-N','In progress':'k-A',Ready:'k-G'};
+const mkProgram=pid=>({id:uid(),name:'VSM to VEM to VRM',asof:'15 Dec 2026',
+ goal:'Grow one working service use case into a virtual relationship manager, one step at a time. Each use case that goes live moves us closer to VRM.',
+ steps:[
+ {id:uid(),tag:'Step 1',name:'VSM',st:'Now',proj:pid||'',what:'The pilot. Handles one service moment end to end. First use case: customers at the 13th month who have already detagged their auto-debit.',
+  uses:[{t:'13M detagged customers: call, find the reason, take the next step, keep proof',st:'In progress'}],
+  entry:'Decision to start on 13M detagged customers (agreed with Vishnu, 15 Dec 2026)',
+  exit:'Result on about 1,000 cases reviewed against the baseline with the sponsor, and a go or no-go recorded'},
+ {id:uid(),tag:'Step 2',name:'VEM',st:'Next',proj:'',what:'More moments across the customer journey, reaching customers before they need to ask. Proposed, to be confirmed after the VSM result.',
+  uses:[{t:'Customers who are about to detag their auto-debit',st:'Proposed'},{t:'Welcome calling after policy issuance',st:'Proposed'},{t:'Moments such as birthday, policy anniversary and 5+ years of loyalty',st:'Proposed'}],
+  entry:'VSM result reviewed and a go decision recorded',
+  exit:'TBD. To be set with the sponsor when VEM is scoped'},
+ {id:uid(),tag:'Step 3',name:'VRM',st:'Later',proj:'',what:'A virtual relationship manager across the whole policy lifecycle and all channels. The name is used with customers only when the services behind it are live.',
+  uses:[{t:'Lifecycle moments from purchase to claims',st:'Proposed'},{t:'Channels: phone, WhatsApp text and calls, email, SMS, web and app',st:'Proposed'},{t:'A customer-owned AI agent as a future channel',st:'Proposed'}],
+  entry:'Enough services live under VEM to call it a relationship manager. Definition to be agreed with the sponsor',
+  exit:'TBD'}],
+ gates:[{id:uid(),t:'Gate 1: VSM to VEM',need:'Pilot result against the baseline reviewed. Contact rate, reasons, mandates re-registered, 13M premium paid, handoffs and complaints. Go decision recorded.',by:'Vishnu (sponsor)',st:'Not started'},
+  {id:uid(),t:'Gate 2: VEM to VRM',need:'The services live under VEM cover the lifecycle moments agreed with the sponsor.',by:'TBD',st:'Not started'}],
+ tracks:[
+  {id:uid(),n:'Triggers',c:['One trigger: the customer has detagged auto-debit at 13M','More triggers: about to detag, policy issued, anniversary, birthday, loyalty, website behaviour','All lifecycle, servicing and claims events, and signals that build up']},
+  {id:uid(),n:'Call list',c:['The 13M detagged list, with a 1,000-case sample','Lists from several triggers, with consent and priority rules','One view of who to reach, why and when, across customers']},
+  {id:uid(),n:'Call execution',c:['Voice call first, a script per cohort type, one reason tag per call','More journeys on voice and WhatsApp, with a script library','All channels, with the customer-owned AI agent later']},
+  {id:uid(),n:'Next actions',c:['Outcome to action: links, fresh mandate, handoff, retry','Next actions across more services, with human handoff','Servicing requests and documents handled end to end']},
+  {id:uid(),n:'Customer 360 write-back',c:['Reason, outcome and proof logged for each case','Every interaction mapped to the customer record','Progressive Customer 360 used by every channel']}],
+ found:[
+  {id:uid(),n:'Script library with compliance approval',at:'VSM',st:'Not started'},
+  {id:uid(),n:'Consent and DND rules',at:'VSM',st:'Not started'},
+  {id:uid(),n:'Voice, WhatsApp and SMS connections',at:'VSM',st:'Not started'},
+  {id:uid(),n:'Proof trail and daily reporting',at:'VSM',st:'Not started'},
+  {id:uid(),n:'Human handoff team in Persistency / Ops',at:'VSM',st:'Not started'},
+  {id:uid(),n:'Customer 360 write-back',at:'VSM',st:'Not started'}]});
 const fix=()=>{if(!S||!Array.isArray(S.projects))S=seed();S.templates=S.templates||[];S.owners=S.owners||[];S.adhoc=S.adhoc||[];if(TEAM&&!S.tm){S.tm=1;if(!S.owners.length)S.owners=TEAM0.map((n,i)=>({name:n,on:true,c:i}));setTimeout(persist,50)}S.owners.forEach((o,i)=>{if(o.c==null)o.c=i%OC});if(S.me===undefined)S.me='';S.mail=S.mail||{intro:'',sel:{}};S.mail.sel=S.mail.sel||{};S.motion=S.motion||'full';S.theme=S.theme||'system';
  S.projects.forEach(p=>{p.ms=p.ms||[];p.risks=p.risks||[];p.wu=p.wu||{};p.rep=p.rep||{prog:1,key:1,up:1,next:1,blk:1,dec:1};p.bc=p.bc||{};p.dec=p.dec||[];p.gates=p.gates||[];p.rr=p.rr||{pe:[],rw:[]};p.rr.pe=p.rr.pe||[];p.rr.rw=p.rr.rw||[];if(!p.rrt){p.rrt=1;if(!p.rr.pe.length){p.rr.pe=rrTpl();setTimeout(persist,50)}}p.rt=p.rt||'';p.ms.forEach(m=>m.tasks.forEach(t=>{const e=t.re||t.pe;if(!t.bl&&e)t.bl=e;t.sl=t.sl||0}))});
  if(TEAM){S.v2=S.v3=1}
@@ -1788,6 +1913,25 @@ const fix=()=>{if(!S||!Array.isArray(S.projects))S=seed();S.templates=S.template
   const ai=S.templates.findIndex(t=>t.id=='ai');if(ai>0)S.templates.unshift(S.templates.splice(ai,1)[0]);if(!S.defTpl)S.defTpl='ai';
   S.projects.forEach(p=>{p.ms.forEach(m=>{const o=MOUT[m.name]||{};if(m.out===undefined)m.out=o.out||'';if(m.guide===undefined)m.guide=o.guide||'';m.tasks.forEach(t=>{const q=OUT[t.n]||{};if(t.out===undefined)t.out=q.out||'';if(t.guide===undefined)t.guide=q.guide||'';if(t.ph===undefined)t.ph=q.ph==null?-1:q.ph;if(t.dlv===undefined)t.dlv=''})});if(p.ph)p.ph=p.ph.map(c=>({...c,m:true}))});
   S.v4=1;setTimeout(persist,50)}
+ if(!S.v5){S.templates.push(...builtinTpls().filter(b=>!S.templates.some(t=>t.id==b.id)));
+  let v=S.projects.find(x=>/Voice Relationship Manager|^VRM|VSM/i.test(x.name));
+  if(!v){v=NP('VSM – Auto-debit detag pilot (13M)');S.projects.push(v)}
+  if(v){if(v.ms&&v.ms.length)v.msPrev=v.ms;v.ms=fromTpl(mkVSM());
+   const SET={'Decision to run the pilot on 13M detagged customers':{st:'Completed',pr:100,rm:'Agreed on a call with Vishnu, 15 Dec 2026'},
+    'Types of detagged customers (from Sanal)':{st:'WIP',spoc:'Sanal',rm:'Mail to Sanal drafted 15 Dec 2026 – confirm when sent and reply received'},
+    'Collect existing scripts and disclaimers (from Sanal)':{st:'WIP',spoc:'Sanal',rm:'Requested in the same mail – awaiting Sanal'},
+    'Script for each cohort type':{spoc:'Sanal'},'Business review of sample calls (Sanal’s team)':{spoc:'Sanal'},
+    'Sponsor sign-off on scope':{spoc:'Vishnu'},'Business approval':{spoc:'Vishnu'},'Go / no-go on scaling':{spoc:'Vishnu'}};
+   v.ms.forEach(m=>m.tasks.forEach(t=>{const o=SET[t.n];if(o)Object.assign(t,o);if(t.st=='Completed'){t.ae=today()}if(t.st=='WIP'&&!t.as)t.as=today()}));
+   v.stage='Pilot scoping – 13M detagged cohort';v.asof='15 Dec 2026';v.updAt=today();v.rg='N';v.rgw='RAG not set – pilot plan just re-based; needs confirmation';
+   v.desc='Pilot (VSM, first step towards VRM): the Virtual Service Associate calls customers at the 13th month who have already detagged their auto-debit, finds out why, and takes the right next step: mandate link, payment link, a new mandate or a handoff to a person. About 1,000 cases, then check the result against a baseline.';
+   v.hl='Decision (15 Dec 2026, call with Vishnu): run the pilot on 13M customers who have already detagged auto-debit\nPilot size: about 1,000 cases, then check the result\nCohort types and a script for each type requested from Sanal (business SPOC)\nPlan re-based on 15 Dec 2026; earlier vision-stage tasks kept as a copy in the backup';
+   v.bk='Scripts and cohort types awaited from Sanal';
+   v.act=['Send the mail to Sanal and agree a 20-minute walkthrough','Define “detagged” and the source of the 13M list with Persistency','Agree baseline and success measures with Vishnu','Confirm calling consent and compliance review for scripts','Confirm who in Persistency / Ops handles handoffs'].map(t=>({id:uid(),t,o:'TBD'}));
+   [['Scripts and cohort types not yet available','Call scripts, test set and build depend on the cohort types and scripts from Sanal'],['Calling consent and compliance review','Scripts and the 1,000-case list need compliance and consent checks before any call; owner and timing not yet confirmed'],['Handoff capacity','Persistency / Ops capacity to take handoffs during the pilot is not confirmed']].forEach(([title,desc])=>{if(!v.risks.some(r=>r.title==title))v.risks.push({id:uid(),title,desc,sev:'TBD',owner:'TBD',mit:'TBD',status:'Open',due:''})});
+   v.ph=PH.map((_,i)=>({s:i==0?'In progress':'TBD',o:'TBD',m:true}))}
+  S.programs=S.programs||[];if(!S.programs.length)S.programs.push(mkProgram(v&&v.id));
+  S.v5=1;setTimeout(persist,50)}
  if(!S.defTpl||!S.templates.some(t=>t.id==S.defTpl))S.defTpl=(S.templates[0]||{}).id||''};fix();
 
 /* ---------- calculations ---------- */
@@ -2045,13 +2189,49 @@ function openMenu(ev,kind,a,b,c){let it=[];
  showMenu(ev,it)}
 
 /* ---------- paint ---------- */
-const NAVK={dash:'dash',rev:'dash',proj:'proj',ws:'proj',adhoc:'adhoc',rep:'rep',tpl:'tpl',te:'tpl',set:'set',guide:'guide'},CTX={dash:'Overview',rev:'Weekly review',proj:'Projects',ws:'Projects',adhoc:'Ad hoc',rep:'Report',own:'People',tpl:'Templates',te:'Templates',set:'Settings',guide:'How to use'};
+const NAVK={dash:'dash',rev:'dash',proj:'proj',ws:'proj',adhoc:'adhoc',rep:'rep',tpl:'tpl',te:'tpl',set:'set',guide:'guide',prog:'prog'},CTX={dash:'Overview',rev:'Weekly review',proj:'Projects',ws:'Projects',adhoc:'Ad hoc',rep:'Report',own:'People',tpl:'Templates',te:'Templates',set:'Settings',guide:'How to use',prog:'Programs'};
 /* ---------- layout ---------- */
 const cols=(inner,cls)=>`<div class="cols ${cls||''}">${inner}</div>`;
 const ownerNames=()=>{const m=new Map(),add=v=>{v=String(v||'').trim();if(v&&v!='TBD'&&!m.has(v.toLowerCase()))m.set(v.toLowerCase(),v)};
  S.owners.filter(o=>o.on!==false).forEach(o=>add(o.name));S.projects.forEach(p=>{add(p.bo);add(p.to);(p.ph||[]).forEach(c=>add(c.o));(p.act||[]).forEach(a=>add(a.o));(p.dec||[]).forEach(d=>add(d.who));(p.gates||[]).forEach(g=>add(g.by));(p.risks||[]).forEach(r=>add(r.owner));p.ms.forEach(x=>x.tasks.forEach(t=>add(t.spoc)))});
  return[...m.values()].sort((a,b)=>a.localeCompare(b))};
-function view(){return({dash,proj:p3,ws:p3,adhoc:adhocPg,rep:repPg,tpl,set:setPg,rev:revPg,te:tePg,guide:guidePg}[V.pg]||dash)()}
+const pgSet=(pi,path,v)=>{const a=path.split('.');let t=S.programs[pi];for(let i=0;i<a.length-1;i++)t=t[a[i]];t[a[a.length-1]]=v;S.programs[pi].asof=fdl?'Updated '+fdl(today()):S.programs[pi].asof;sv()};
+const pgAddU=(pi,si)=>{S.programs[pi].steps[si].uses.push({t:'',st:'Proposed'});sv()};
+const pgDelU=(pi,si,ui)=>{S.programs[pi].steps[si].uses.splice(ui,1);sv()};
+const pgAddF=pi=>{S.programs[pi].found.push({id:uid(),n:'',at:S.programs[pi].steps[0].name,st:'Not started'});sv()};
+const pgDelF=(pi,fi)=>{S.programs[pi].found.splice(fi,1);sv()};
+function progOne(g,pi){
+ const ta=(path,val,ph,rows)=>`<textarea class="field auto" rows="${rows||2}" placeholder="${E(ph||'')}" onchange="pgSet(${pi},'${path}',this.value)">${E(val)}</textarea>`;
+ const inp=(path,val,ph,cls)=>`<input class="field ${cls||''}" placeholder="${E(ph||'')}" value="${E(val)}" onchange="pgSet(${pi},'${path}',this.value)">`;
+ const sel=(path,val,list,map,lab)=>`<select class="field pg-sel ${map[val]||''}" aria-label="${lab}" onchange="pgSet(${pi},'${path}',this.value)">${list.map(o=>`<option ${o==val?'selected':''}>${E(o)}</option>`).join('')}</select>`;
+ const names=g.steps.map(s=>s.name);
+ const step=(s,si)=>{const p=s.proj&&P(s.proj);
+  const link=p?`<button type="button" class="pg-proj" onclick="go('ws','${p.id}','plan')"><span><small>Project plan</small><b>${E(stg(p)||p.name)}</b></span><span class="pg-pct">${Math.round(pp(p))}%</span></button>`:'';
+  return `<article class="card pg-step rise" style="--i:${si+1}">
+  <div class="pg-top"><span class="pg-tag">${E(s.tag)}</span>${sel(`steps.${si}.st`,s.st,PST,PSC,'Step status')}</div>
+  ${inp(`steps.${si}.name`,s.name,'Step name','pg-name')}
+  ${ta(`steps.${si}.what`,s.what,'What this step is',4)}
+  ${link}
+  <div class="pg-blk"><div class="pg-lab">Use cases</div>
+   ${s.uses.map((u,ui)=>`<div class="pg-uc">${ta(`steps.${si}.uses.${ui}.t`,u.t,'Use case',2)}<div class="pg-ucr">${sel(`steps.${si}.uses.${ui}.st`,u.st,UST,UCL,'Use case status')}<button type="button" class="btn ghost sm" onclick="pgDelU(${pi},${si},${ui})" aria-label="Remove use case">Remove</button></div></div>`).join('')}
+   <button type="button" class="btn ghost sm" onclick="pgAddU(${pi},${si})">${ic('plus',14)}Add use case</button></div>
+  <div class="pg-blk"><div class="pg-lab">Starts when</div>${ta(`steps.${si}.entry`,s.entry,'What must be true to start',3)}</div>
+  <div class="pg-blk"><div class="pg-lab">Moves on when</div>${ta(`steps.${si}.exit`,s.exit,'The evidence that lets us move on',3)}</div>
+ </article>`};
+ const gate=(x,gi)=>`<div class="card pg-gate rise" style="--i:${gi+4}"><div class="pg-top">${inp(`gates.${gi}.t`,x.t,'Gate','pg-gname')}${sel(`gates.${gi}.st`,x.st,GST,GCL,'Gate status')}</div>
+  <div class="pg-lab">Needed to pass</div>${ta(`gates.${gi}.need`,x.need,'What must be shown',3)}<div class="pg-lab">Decided by</div>${inp(`gates.${gi}.by`,x.by,'Who decides')}</div>`;
+ const mx=`<div class="pg-mx"><div class="pg-mh"></div>${g.steps.map(s=>`<div class="pg-mh">${E(s.name)}</div>`).join('')}
+  ${g.tracks.map((t,ti)=>`<div class="pg-rl">${E(t.n)}</div>${t.c.map((c,ci)=>`<div class="pg-cell"><span class="pg-cl">${E(names[ci]||'')}</span>${ta(`tracks.${ti}.c.${ci}`,c,'',3)}</div>`).join('')}`).join('')}</div>`;
+ const fd=g.found.map((f,fi)=>`<div class="pg-fr">${inp(`found.${fi}.n`,f.n,'Foundation')}<select class="field" aria-label="First needed in" onchange="pgSet(${pi},'found.${fi}.at',this.value)">${names.map(n=>`<option ${n==f.at?'selected':''}>${E(n)}</option>`).join('')}</select>${sel(`found.${fi}.st`,f.st,FST,FCL,'Status')}<button type="button" class="btn ghost sm" onclick="pgDelF(${pi},${fi})" aria-label="Remove foundation">Remove</button></div>`).join('');
+ return `<div class="phead rise"><div class="phl"><h1>Program plan</h1><p>${E(g.name)} · ${E(g.asof)}</p></div></div>
+ <section class="card pg-goal rise"><div class="pg-g1"><div class="pg-lab">Program</div>${inp('name',g.name,'Program name')}</div><div class="pg-g2"><div class="pg-lab">Goal</div>${ta('goal',g.goal,'What this program is for',2)}</div></section>
+ <div class="sec"><h2>The path</h2></div><div class="pg-steps">${g.steps.map(step).join('')}</div>
+ <div class="sec"><h2>Gates between steps</h2></div><div class="pg-gates">${g.gates.map(gate).join('')}</div>
+ <div class="sec"><h2>What gets built in each step</h2></div><p class="pg-note">Proposed. Edit as the scope firms up. The rows follow the five stages of the framework: trigger, call list, call execution, next actions, and the write-back to Customer 360.</p><section class="card pg-mxc rise">${mx}</section>
+ <div class="sec"><h2>Foundations built once, used by every step</h2></div><section class="card pg-fnd rise">${fd}<div><button type="button" class="btn ghost sm" onclick="pgAddF(${pi})">${ic('plus',14)}Add foundation</button></div></section>`}
+function progPg(){const L=S.programs||[];if(!L.length)return `<div class="phead rise"><div class="phl"><h1>Program plan</h1><p>No program yet.</p></div></div>`;return L.map(progOne).join('')}
+
+function view(){return({dash,proj:p3,ws:p3,adhoc:adhocPg,rep:repPg,tpl,set:setPg,rev:revPg,te:tePg,guide:guidePg,prog:progPg}[V.pg]||dash)()}
 function applyLook(){const r=document.documentElement,dk=S.theme=='dark'||(S.theme!='light'&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=dk?'dark':'light';r.dataset.motion=S.motion=='reduced'?'reduced':'full';r.dataset.nav=S.navPin?'pinned':'auto';const pb=$('#pinb');if(pb){pb.setAttribute('aria-pressed',S.navPin?'true':'false');pb.title=S.navPin?'Menu stays open. Click to let it collapse.':'Keep the menu open'}}
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(S)applyLook()})}catch(e){}
 const calm=()=>document.documentElement.dataset.motion=='reduced';
@@ -2073,8 +2253,8 @@ function paint(mode){applyLook();const m=$('#main'),body=view();
 addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(placeInd,100)});
 if(document.fonts)document.fonts.ready.then(placeInd);
 /* routing */
-const hashOf=()=>({dash:'overview',proj:'projects',adhoc:'adhoc',rep:'report',tpl:'templates',set:'prefs',guide:'guide',rev:'review',te:'template-'+V.tid,ws:'project-'+V.pid+(V.tab&&V.tab!='status'?'-'+V.tab:'')})[V.pg];
-function fromHash(){const h=location.hash.slice(1),m=h.match(/^project-([a-z0-9]+)(?:-(status|plan|time|value|gov|risks|roles))?$/),t=h.match(/^template-([a-z0-9]+)$/),map={overview:'dash',projects:'proj',adhoc:'adhoc',report:'rep',templates:'tpl',prefs:'set',guide:'guide',review:'rev'};
+const hashOf=()=>({dash:'overview',proj:'projects',adhoc:'adhoc',rep:'report',tpl:'templates',set:'prefs',guide:'guide',prog:'programs',rev:'review',te:'template-'+V.tid,ws:'project-'+V.pid+(V.tab&&V.tab!='status'?'-'+V.tab:'')})[V.pg];
+function fromHash(){const h=location.hash.slice(1),m=h.match(/^project-([a-z0-9]+)(?:-(status|plan|time|value|gov|risks|roles))?$/),t=h.match(/^template-([a-z0-9]+)$/),map={overview:'dash',projects:'proj',adhoc:'adhoc',report:'rep',templates:'tpl',prefs:'set',guide:'guide',programs:'prog',review:'rev'};
  if(m&&P(m[1])){V.pg='ws';V.pid=m[1];V.tab=m[2]||'status'}else if(t&&S.templates.some(x=>x.id==t[1])){V.pg='te';V.tid=t[1]}else if(map[h])V.pg=map[h];else V.pg='dash';V.h=h}
 function go(pg,pid,tab,after){closeMenu();hideTip(true);const same=P3(V.pg)&&P3(pg);const run=()=>{V.dt=null;V.pg=pg;if(pg=='ws'){if(pid)V.pid=pid;V.tab=tab||'status'}if(pg=='te'&&pid){V.tid=pid;Object.keys(V.open).forEach(k=>{if(k.startsWith('te_'))delete V.open[k]})}V.h=hashOf();try{location.hash=V.h}catch(e){}paint(same?'sel':'nav');scrollTo(0,0);if(after)after()};const el=$('#page');if(el&&!calm()&&!same){el.classList.add('leave');setTimeout(run,90)}else run()}
 addEventListener('hashchange',()=>{if(location.hash.slice(1)!==V.h){fromHash();paint('nav');scrollTo(0,0)}});
@@ -2522,7 +2702,7 @@ function welcome(){if($('#wl'))return;const w=document.createElement('div');w.id
 /* ---------- Search (Ctrl+K) ---------- */
 let palSel=0,palList=[];
 const PG=['Actions','Go to','Decisions','Projects','Stages','Tasks'];
-function palItems(q){const act=[{g:'Actions',i:'plus',t:'New project',f:()=>newP()},{g:'Actions',i:'play',t:'Start weekly review',f:startReview},{g:'Actions',i:'copy',t:'Copy weekly email',f:()=>cpm()},{g:'Actions',i:'mail',t:'Preview weekly email',f:()=>go('rep')},{g:'Actions',i:'download',t:'Export portfolio to Excel',f:()=>xlsx()},...[['dash','Overview'],['proj','Projects'],['adhoc','Ad hoc tasks'],['rep','Report'],['tpl','Templates'],['guide','How to use'],['set','Settings']].map(([k,l])=>({g:'Go to',i:'chev',t:l,f:()=>go(k)}))];
+function palItems(q){const act=[{g:'Actions',i:'plus',t:'New project',f:()=>newP()},{g:'Actions',i:'play',t:'Start weekly review',f:startReview},{g:'Actions',i:'copy',t:'Copy weekly email',f:()=>cpm()},{g:'Actions',i:'mail',t:'Preview weekly email',f:()=>go('rep')},{g:'Actions',i:'download',t:'Export portfolio to Excel',f:()=>xlsx()},...[['dash','Overview'],['proj','Projects'],['adhoc','Ad hoc tasks'],['rep','Report'],['tpl','Templates'],['prog','Programs'],['guide','How to use'],['set','Settings']].map(([k,l])=>({g:'Go to',i:'chev',t:l,f:()=>go(k)}))];
  const live2=S.projects.filter(p=>!p.arch),dc=live2.flatMap(p=>decs(p).map(d=>({g:'Decisions',i:'ask',t:d.t,s:p.name+(d.who&&d.who!='TBD'?' · '+d.who:''),f:()=>go('ws',p.id,'gov')}))),pr=live2.flatMap(p=>[{g:'Projects',i:'folder',t:p.name,s:stg(p),f:()=>go('ws',p.id)},{g:'Projects',i:'layers',t:p.name+' plan',s:'Open the plan',f:()=>go('ws',p.id,'plan')}]),ms=[],ts=[];
  live2.forEach(p=>p.ms.forEach((m,i)=>{ms.push({g:'Stages',i:'layers',t:m.name,s:p.name,f:()=>openAt(p.id,m.id)});m.tasks.forEach((t,j)=>ts.push({g:'Tasks',i:'check',t:t.n,s:p.name+' · '+(i+1)+'.'+(j+1),f:()=>openAt(p.id,m.id,t.id)}))}));
  const n=q.trim().toLowerCase();
