@@ -1590,34 +1590,75 @@ html[data-motion="reduced"] .prow:active,html[data-motion="reduced"] .glass-row:
 .tm-k{font-size:12.5px;color:var(--mute);white-space:nowrap}
 .sheet .tm-a{display:flex;flex-direction:row;grid-template-columns:none;gap:10px;margin:14px 0 0}.sheet .tm-a .field{flex:1;min-width:0}
 @media (prefers-reduced-motion:reduce){.ah.pop .ah-ck{animation:none}.ah-f:hover,.ah-own:hover{transform:none}}
-</style><style>.pg-goal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-bottom:6px}
-.pg-lab{font-size:12.5px;color:var(--mute);font-weight:550;margin:0 0 6px}
-.pg-note{margin:-6px 0 14px;color:var(--mute);font-size:14px;max-width:70ch}
-.pg-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.pg-step{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px}
-.pg-step:not(:last-child)::after{content:"";position:absolute;top:34px;right:-20px;width:20px;height:2px;background:var(--line-2)}
-.pg-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pg-tag{font-size:12.5px;color:var(--mute);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
-.pg-name{font-size:30px;font-weight:450;letter-spacing:-.035em;min-height:52px}
-.pg-gname{font-weight:600;font-size:15px}
-.pg-sel{width:auto;min-height:32px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
-.pg-sel.k-G{background:var(--g-bg);color:var(--g-fg)}.pg-sel.k-A{background:var(--a-bg);color:var(--a-fg)}.pg-sel.k-R{background:var(--r-bg);color:var(--r-fg)}.pg-sel.k-N{background:var(--n-bg);color:var(--n-fg)}
-.pg-proj{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-well);background:var(--well);text-align:left;transition:background .2s}
-.pg-proj:hover{background:var(--well-2)}.pg-proj small{display:block;color:var(--mute);font-size:12px}.pg-proj b{font-size:14px;font-weight:550}.pg-pct{font-size:22px;letter-spacing:-.03em}
-.pg-blk{display:flex;flex-direction:column;gap:8px}
-.pg-uc{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
-.pg-ucr{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pg-gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.pg-gates .card{display:flex;flex-direction:column;gap:8px}
-.pg-mxc{padding:20px}
-.pg-mx{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:10px 14px;align-items:start}
-.pg-mh{font-weight:600;font-size:15px;padding:0 2px 4px}
-.pg-rl{font-weight:550;font-size:14px;padding-top:11px;color:var(--ink-2)}
-.pg-cl{display:none;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:4px}
-.pg-fnd{display:flex;flex-direction:column;gap:10px}
-.pg-fr{display:grid;grid-template-columns:minmax(0,1fr) 120px 150px auto;gap:10px;align-items:center}
-@media(max-width:1100px){.pg-steps{grid-template-columns:1fr}.pg-step::after{display:none}.pg-gates{grid-template-columns:1fr}.pg-goal{grid-template-columns:1fr}
- .pg-mx{grid-template-columns:1fr}.pg-mh{display:none}.pg-rl{padding-top:14px;font-size:15px;font-weight:600}.pg-cl{display:block}.pg-fr{grid-template-columns:1fr 1fr}}
+</style><style>.pg-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 36px;padding:34px;border-radius:var(--r-card);background:var(--hero,var(--ink-grad));color:#fff;box-shadow:var(--sh-2);margin:6px 0 26px}
+.pg-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 100% 0%,rgba(255,255,255,.10),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(255,255,255,.06),transparent 70%);pointer-events:none}
+.pg-hero>*{position:relative}
+.pg-eye{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:600}
+.pg-hl h1{margin:10px 0 12px;font-size:clamp(30px,4.2vw,46px);font-weight:450;letter-spacing:-.04em;line-height:1.05}
+.pg-hl p{max-width:56ch;color:rgba(255,255,255,.76);font-size:15.5px;line-height:1.5;margin-bottom:20px}
+.pg-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.pg-stat{padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);display:flex;flex-direction:column;gap:8px}
+.pg-stat b{font-size:38px;font-weight:350;letter-spacing:-.05em;line-height:1}
+.pg-hero .pg-s{color:rgba(255,255,255,.82)}
+.pg-hero .s-prop i{border-color:rgba(255,255,255,.55)}
+.pg-j{grid-column:1/-1;display:flex;align-items:center;gap:0;padding-top:6px}
+.pg-jn{display:flex;align-items:center;gap:12px;flex:none}
+.pg-jn i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-style:normal;font-weight:600;border:2px dashed rgba(255,255,255,.35);color:rgba(255,255,255,.7)}
+.pg-jn b{display:block;font-size:18px;letter-spacing:-.02em;font-weight:550}.pg-jn small{display:block;color:rgba(255,255,255,.6);font-size:12.5px}
+.pg-jn.now i{background:#fff;color:#14152B;border:0;box-shadow:0 0 0 6px rgba(255,255,255,.16)}
+.pg-jn.next i{border-style:solid;border-color:rgba(255,255,255,.6);color:#fff}
+.pg-jn.done i{background:var(--g-dot);color:#fff;border:0}
+.pg-jl{flex:1;min-width:48px;height:2px;margin:0 14px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.2));position:relative}
+.pg-jl .pg-gc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.pg-gc{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background .2s}
+.pg-gc:hover{background:rgba(255,255,255,.24)}.pg-gc .pg-s{font-size:12px}
+.pg-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.pg-col{position:relative;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:var(--r-card);background:var(--glass);box-shadow:var(--sh-1);transition:background .2s,box-shadow .2s,outline-color .2s;outline:2px solid transparent;outline-offset:-2px}
+.pg-col.now{box-shadow:var(--sh-2),inset 0 3px 0 var(--iris)}
+.pg-col.over{outline-color:var(--iris);background:var(--iris-tint)}
+.pg-ch{display:flex;flex-direction:column;gap:12px;padding:10px 10px 6px}
+.pg-chr{display:flex;align-items:center;gap:10px}
+.pg-tag{font-size:12.5px;color:var(--mute);font-weight:650;letter-spacing:.07em;text-transform:uppercase;margin-right:auto}
+.pg-pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+.pg-ib{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ink-2);transition:background .2s}.pg-ib:hover{background:var(--well-2);color:var(--ink)}
+.pg-ch h2{font-size:34px;font-weight:450;letter-spacing:-.04em;line-height:1}
+.pg-what{color:var(--ink-2);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pg-proj{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-well);background:var(--surface);box-shadow:var(--sh-1);text-align:left;transition:transform .2s var(--ease),box-shadow .2s}
+.pg-proj:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}.pg-proj small{display:block;color:var(--mute);font-size:12px}.pg-proj b{font-size:14px;font-weight:550}.pg-proj em{font-style:normal;font-size:22px;letter-spacing:-.03em}
+.pg-bar{display:flex;gap:3px;height:8px}.pg-bar span{border-radius:99px;min-width:8px}.pg-bar.e{background:var(--well-2);border-radius:99px}
+.pg-bar .s-live{background:var(--g-dot)}.pg-bar .s-prog{background:var(--a-dot)}.pg-bar .s-plan{background:var(--iris)}.pg-bar .s-prop{background:var(--n-dot)}.pg-bar .s-drop{background:var(--r-dot);opacity:.5}
+.pg-leg{font-size:12.5px;color:var(--mute);margin-top:-4px}
+.pg-rule{display:grid;gap:8px;padding:12px 14px;border-radius:16px;background:var(--well)}
+.pg-rule small{display:block;font-size:11.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.pg-rule span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--ink-2);line-height:1.4}
+.pg-cards{display:flex;flex-direction:column;gap:10px}
+.pg-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:18px;background:var(--surface);box-shadow:var(--sh-1);cursor:grab;transition:transform .22s var(--ease),box-shadow .22s,opacity .2s;text-align:left}
+.pg-card:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}.pg-card:active{cursor:grabbing}.pg-card:focus-visible{outline:2px solid var(--iris);outline-offset:2px}
+.pg-card.drag{opacity:.4}
+.pg-card.use::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--iris)}
+.pg-card b{font-size:15px;font-weight:550;letter-spacing:-.01em;line-height:1.3}
+.pg-card p{font-size:13px;color:var(--mute);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pg-ct{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pg-k{font-size:11.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.pg-ow{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--well);color:var(--ink-2)}
+.pg-s{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.pg-s i{width:10px;height:10px;border-radius:50%;flex:none}
+.s-live i{background:var(--g-dot);box-shadow:0 0 0 4px color-mix(in srgb,var(--g-dot) 26%,transparent)}
+.s-prog i{background:var(--a-dot);animation:pgp 1.9s ease-in-out infinite}
+.s-plan i{background:var(--iris)}
+.s-prop i{border:2px solid var(--faint)}
+.s-drop i{background:var(--r-dot);opacity:.55}
+@keyframes pgp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a-dot) 50%,transparent)}60%{box-shadow:0 0 0 6px color-mix(in srgb,var(--a-dot) 0%,transparent)}}
+[data-motion=reduced] .s-prog i{animation:none}
+.pg-add{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:16px;border:1.5px dashed var(--line-2);color:var(--mute);font-weight:500;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.pg-add:hover{background:var(--well);color:var(--ink);border-color:var(--mute)}
+.pg-gate{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--well);text-align:left;transition:background .2s}
+.pg-gate:hover{background:var(--well-2)}
+.pg-gi{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--surface);box-shadow:var(--sh-1);color:var(--ink-2);flex:none}
+.pg-gt{flex:1;min-width:0}.pg-gt b{display:block;font-size:14px;font-weight:550}.pg-gt small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-fnd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pg-card.fnd{cursor:pointer}.pg-fnd .pg-add{min-height:92px}
+@media(max-width:1100px){.pg-hero{grid-template-columns:1fr;padding:26px}.pg-board{grid-template-columns:1fr}.pg-j{flex-wrap:wrap;row-gap:14px}.pg-jl{min-width:32px}}
+.pg-hero .btn{background:#fff;color:#14152B;box-shadow:none}.pg-hero .btn:hover{background:rgba(255,255,255,.88)}
 </style></head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -1870,39 +1911,38 @@ let S,V={pg:'dash',pid:null,tid:null,tab:'status',q:'',arch:0,open:{},det:{},ct:
 try{S=JSON.parse(localStorage.getItem(LK))}catch(e){}
 const UPD=[];
 function upd(){UPD.forEach(u=>{const p=S.projects.find(x=>u.n.includes(x.name));if(!p)return;p.name=u.n[1];p.stage=u.stage;p.rg=u.rg;p.rgw=u.rgw;p.asof='19 Nov 2026 (historical – not re-verified)';if(!p.desc)p.desc=u.desc;p.ph=u.ph.split(',').map(s=>({s,o:'TBD'}));p.hl=u.hl.join('\n');p.bk=u.bk.join('\n');p.act=u.act.map(t=>({id:uid(),t,o:'TBD'}));u.rk.forEach(([title,desc])=>{if(!p.risks.some(r=>r.title==title))p.risks.push({id:uid(),title,desc,sev:'TBD',owner:'TBD',mit:'TBD',status:'Open',due:''})});p.ms.forEach((m,i)=>m.tasks.forEach((t,j)=>{const k=u.tk[(i+1)+'.'+(j+1)];if(!k)return;if(k[0]&&t.st=='Not Started'){t.st=k[0];if(k[0]=='Completed')t.pr=100}if(!t.rm)t.rm=k[1];if(k[2]&&!t.blk)t.blk=k[2]}))});const r=x=>{const i=UPD.findIndex(u=>u.n.includes(x.name));return i<0?99:i};S.projects.sort((a,b)=>r(a)-r(b))}
-/* ---------- Programs: a plan that spans several steps, not tasks ---------- */
-const PST=['Now','Next','Later','Done'],UST=['Proposed','Planned','In progress','Live','Dropped'],FST=['Not started','In progress','Ready'];
-const PSC={Now:'k-G',Next:'k-A',Later:'k-N',Done:'k-G'},UCL={Proposed:'k-N',Planned:'k-A','In progress':'k-A',Live:'k-G',Dropped:'k-N'},GCL={'Not started':'k-N','In review':'k-A',Approved:'k-G',Waived:'k-N',Rejected:'k-R'},FCL={'Not started':'k-N','In progress':'k-A',Ready:'k-G'};
-const mkProgram=pid=>({id:uid(),name:'VSM to VEM to VRM',asof:'15 Dec 2026',
+/* ---------- Programs: a board that runs across steps (VSM to VEM to VRM) ---------- */
+const PST=['Now','Next','Later','Done'],CST=['Live','In progress','Planned','Proposed','Dropped'],FST=['Not started','In progress','Ready'];
+const PSC={Now:'k-G',Next:'k-A',Later:'k-N',Done:'k-G'};
+const SDOT={Live:'live','In progress':'prog',Planned:'plan',Proposed:'prop',Dropped:'drop'},FDOT={'Not started':'prop','In progress':'prog',Ready:'live'},GDOT={'Not started':'prop','In review':'prog',Approved:'live',Waived:'prop',Rejected:'drop'};
+const SLAB={live:'live',prog:'in progress',plan:'planned',prop:'proposed',drop:'dropped'};
+const mkProgram=pid=>{const a=uid(),b=uid(),c=uid(),K=(k,t,d,st)=>({id:uid(),k,t,d,st,ow:''});return{id:uid(),name:'VSM to VEM to VRM',asof:'15 Dec 2026',
  goal:'Grow one working service use case into a virtual relationship manager, one step at a time. Each use case that goes live moves us closer to VRM.',
  steps:[
- {id:uid(),tag:'Step 1',name:'VSM',st:'Now',proj:pid||'',what:'The pilot. Handles one service moment end to end. First use case: customers at the 13th month who have already detagged their auto-debit.',
-  uses:[{t:'13M detagged customers: call, find the reason, take the next step, keep proof',st:'In progress'}],
-  entry:'Decision to start on 13M detagged customers (agreed with Vishnu, 15 Dec 2026)',
-  exit:'Result on about 1,000 cases reviewed against the baseline with the sponsor, and a go or no-go recorded'},
- {id:uid(),tag:'Step 2',name:'VEM',st:'Next',proj:'',what:'More moments across the customer journey, reaching customers before they need to ask. Proposed, to be confirmed after the VSM result.',
-  uses:[{t:'Customers who are about to detag their auto-debit',st:'Proposed'},{t:'Welcome calling after policy issuance',st:'Proposed'},{t:'Moments such as birthday, policy anniversary and 5+ years of loyalty',st:'Proposed'}],
-  entry:'VSM result reviewed and a go decision recorded',
-  exit:'TBD. To be set with the sponsor when VEM is scoped'},
- {id:uid(),tag:'Step 3',name:'VRM',st:'Later',proj:'',what:'A virtual relationship manager across the whole policy lifecycle and all channels. The name is used with customers only when the services behind it are live.',
-  uses:[{t:'Lifecycle moments from purchase to claims',st:'Proposed'},{t:'Channels: phone, WhatsApp text and calls, email, SMS, web and app',st:'Proposed'},{t:'A customer-owned AI agent as a future channel',st:'Proposed'}],
-  entry:'Enough services live under VEM to call it a relationship manager. Definition to be agreed with the sponsor',
-  exit:'TBD'}],
- gates:[{id:uid(),t:'Gate 1: VSM to VEM',need:'Pilot result against the baseline reviewed. Contact rate, reasons, mandates re-registered, 13M premium paid, handoffs and complaints. Go decision recorded.',by:'Vishnu (sponsor)',st:'Not started'},
-  {id:uid(),t:'Gate 2: VEM to VRM',need:'The services live under VEM cover the lifecycle moments agreed with the sponsor.',by:'TBD',st:'Not started'}],
- tracks:[
-  {id:uid(),n:'Triggers',c:['One trigger: the customer has detagged auto-debit at 13M','More triggers: about to detag, policy issued, anniversary, birthday, loyalty, website behaviour','All lifecycle, servicing and claims events, and signals that build up']},
-  {id:uid(),n:'Call list',c:['The 13M detagged list, with a 1,000-case sample','Lists from several triggers, with consent and priority rules','One view of who to reach, why and when, across customers']},
-  {id:uid(),n:'Call execution',c:['Voice call first, a script per cohort type, one reason tag per call','More journeys on voice and WhatsApp, with a script library','All channels, with the customer-owned AI agent later']},
-  {id:uid(),n:'Next actions',c:['Outcome to action: links, fresh mandate, handoff, retry','Next actions across more services, with human handoff','Servicing requests and documents handled end to end']},
-  {id:uid(),n:'Customer 360 write-back',c:['Reason, outcome and proof logged for each case','Every interaction mapped to the customer record','Progressive Customer 360 used by every channel']}],
- found:[
-  {id:uid(),n:'Script library with compliance approval',at:'VSM',st:'Not started'},
-  {id:uid(),n:'Consent and DND rules',at:'VSM',st:'Not started'},
-  {id:uid(),n:'Voice, WhatsApp and SMS connections',at:'VSM',st:'Not started'},
-  {id:uid(),n:'Proof trail and daily reporting',at:'VSM',st:'Not started'},
-  {id:uid(),n:'Human handoff team in Persistency / Ops',at:'VSM',st:'Not started'},
-  {id:uid(),n:'Customer 360 write-back',at:'VSM',st:'Not started'}]});
+ {id:a,tag:'Step 1',name:'VSM',st:'Now',proj:pid||'',what:'The pilot. Handles one service moment end to end. First use case: customers at the 13th month who have already detagged their auto-debit.',
+  entry:'Decision to start on 13M detagged customers (agreed with Vishnu, 15 Dec 2026)',exit:'Result on about 1,000 cases reviewed against the baseline with the sponsor, and a go or no-go recorded',
+  cards:[K('use','13M detagged customers','Call, find the reason, take the next step, keep proof','In progress'),
+   K('build','Triggers','One trigger: the customer has detagged auto-debit at 13M','Planned'),K('build','Call list','The 13M detagged list, with a 1,000-case sample','Planned'),
+   K('build','Call execution','Voice call first, a script per cohort type, one reason tag per call','Planned'),K('build','Next actions','Outcome to action: links, fresh mandate, handoff, retry','Planned'),
+   K('build','Customer 360 write-back','Reason, outcome and proof logged for each case','Planned')]},
+ {id:b,tag:'Step 2',name:'VEM',st:'Next',proj:'',what:'More moments across the customer journey, reaching customers before they need to ask. Proposed, to be confirmed after the VSM result.',
+  entry:'VSM result reviewed and a go decision recorded',exit:'TBD. To be set with the sponsor when VEM is scoped',
+  cards:[K('use','About to detag auto-debit','Reach customers before they detag','Proposed'),K('use','Welcome calling','After policy issuance','Proposed'),K('use','Moments that matter','Birthday, policy anniversary, 5+ years of loyalty','Proposed'),
+   K('build','Triggers','More triggers: about to detag, policy issued, anniversary, birthday, loyalty, website behaviour','Proposed'),K('build','Call list','Lists from several triggers, with consent and priority rules','Proposed'),
+   K('build','Call execution','More journeys on voice and WhatsApp, with a script library','Proposed'),K('build','Next actions','Next actions across more services, with human handoff','Proposed'),
+   K('build','Customer 360 write-back','Every interaction mapped to the customer record','Proposed')]},
+ {id:c,tag:'Step 3',name:'VRM',st:'Later',proj:'',what:'A virtual relationship manager across the whole policy lifecycle and all channels. The name is used with customers only when the services behind it are live.',
+  entry:'Enough services live under VEM to call it a relationship manager. Definition to be agreed with the sponsor',exit:'TBD',
+  cards:[K('use','Whole lifecycle','Moments from purchase to claims','Proposed'),K('use','All channels','Phone, WhatsApp text and calls, email, SMS, web and app','Proposed'),K('use','Customer-owned AI agent','A future channel','Proposed'),
+   K('build','Triggers','All lifecycle, servicing and claims events, and signals that build up','Proposed'),K('build','Call list','One view of who to reach, why and when, across customers','Proposed'),
+   K('build','Call execution','All channels, with the customer-owned AI agent later','Proposed'),K('build','Next actions','Servicing requests and documents handled end to end','Proposed'),
+   K('build','Customer 360 write-back','Progressive Customer 360 used by every channel','Proposed')]}],
+ gates:[{id:uid(),t:'Gate to VEM',need:'Pilot result against the baseline reviewed. Contact rate, reasons, mandates re-registered, 13M premium paid, handoffs and complaints. Go decision recorded.',by:'Vishnu (sponsor)',st:'Not started'},
+  {id:uid(),t:'Gate to VRM',need:'The services live under VEM cover the lifecycle moments agreed with the sponsor.',by:'TBD',st:'Not started'}],
+ found:[['Script library with compliance approval','Approved scripts and disclaimers, one script per cohort type'],['Consent and DND rules','Who may be called, when, and how an opt-out is respected'],['Voice, WhatsApp and SMS connections','Calls, plus links and follow-ups on WhatsApp or SMS'],['Proof trail and daily reporting','Recording or transcript, outcome tag, action log, system record'],['Human handoff team in Persistency / Ops','Who takes over, how fast, with what summary'],['Customer 360 write-back','Where outcomes and proof are stored for every customer']].map(([n,d])=>({id:uid(),n,d,at:a,st:'Not started'}))}};
+/* older saved programs (steps with uses, a separate tracks grid) become cards; safe to run on every load */
+const pgNorm=g=>{g.steps.forEach((s,si)=>{if(!s.cards){s.cards=(s.uses||[]).map(u=>({id:uid(),k:'use',t:u.t,d:'',st:u.st||'Proposed',ow:''}));(g.tracks||[]).forEach(t=>s.cards.push({id:uid(),k:'build',t:t.n,d:(t.c||[])[si]||'',st:si==0?'Planned':'Proposed',ow:''}));delete s.uses}});delete g.tracks;
+ g.found=g.found||[];g.found.forEach(f=>{if(f.d==null)f.d='';if(!g.steps.some(s=>s.id==f.at)){const m=g.steps.find(s=>s.name==f.at);f.at=(m||g.steps[0]).id}});return g};
 const fix=()=>{if(!S||!Array.isArray(S.projects))S=seed();S.templates=S.templates||[];S.owners=S.owners||[];S.adhoc=S.adhoc||[];if(TEAM&&!S.tm){S.tm=1;if(!S.owners.length)S.owners=TEAM0.map((n,i)=>({name:n,on:true,c:i}));setTimeout(persist,50)}S.owners.forEach((o,i)=>{if(o.c==null)o.c=i%OC});if(S.me===undefined)S.me='';S.mail=S.mail||{intro:'',sel:{}};S.mail.sel=S.mail.sel||{};S.motion=S.motion||'full';S.theme=S.theme||'system';
  S.projects.forEach(p=>{p.ms=p.ms||[];p.risks=p.risks||[];p.wu=p.wu||{};p.rep=p.rep||{prog:1,key:1,up:1,next:1,blk:1,dec:1};p.bc=p.bc||{};p.dec=p.dec||[];p.gates=p.gates||[];p.rr=p.rr||{pe:[],rw:[]};p.rr.pe=p.rr.pe||[];p.rr.rw=p.rr.rw||[];if(!p.rrt){p.rrt=1;if(!p.rr.pe.length){p.rr.pe=rrTpl();setTimeout(persist,50)}}p.rt=p.rt||'';p.ms.forEach(m=>m.tasks.forEach(t=>{const e=t.re||t.pe;if(!t.bl&&e)t.bl=e;t.sl=t.sl||0}))});
  if(TEAM){S.v2=S.v3=1}
@@ -1932,6 +1972,7 @@ const fix=()=>{if(!S||!Array.isArray(S.projects))S=seed();S.templates=S.template
    v.ph=PH.map((_,i)=>({s:i==0?'In progress':'TBD',o:'TBD',m:true}))}
   S.programs=S.programs||[];if(!S.programs.length)S.programs.push(mkProgram(v&&v.id));
   S.v5=1;setTimeout(persist,50)}
+ (S.programs||[]).forEach(pgNorm);
  if(!S.defTpl||!S.templates.some(t=>t.id==S.defTpl))S.defTpl=(S.templates[0]||{}).id||''};fix();
 
 /* ---------- calculations ---------- */
@@ -2195,40 +2236,53 @@ const cols=(inner,cls)=>`<div class="cols ${cls||''}">${inner}</div>`;
 const ownerNames=()=>{const m=new Map(),add=v=>{v=String(v||'').trim();if(v&&v!='TBD'&&!m.has(v.toLowerCase()))m.set(v.toLowerCase(),v)};
  S.owners.filter(o=>o.on!==false).forEach(o=>add(o.name));S.projects.forEach(p=>{add(p.bo);add(p.to);(p.ph||[]).forEach(c=>add(c.o));(p.act||[]).forEach(a=>add(a.o));(p.dec||[]).forEach(d=>add(d.who));(p.gates||[]).forEach(g=>add(g.by));(p.risks||[]).forEach(r=>add(r.owner));p.ms.forEach(x=>x.tasks.forEach(t=>add(t.spoc)))});
  return[...m.values()].sort((a,b)=>a.localeCompare(b))};
-const pgSet=(pi,path,v)=>{const a=path.split('.');let t=S.programs[pi];for(let i=0;i<a.length-1;i++)t=t[a[i]];t[a[a.length-1]]=v;S.programs[pi].asof=fdl?'Updated '+fdl(today()):S.programs[pi].asof;sv()};
-const pgAddU=(pi,si)=>{S.programs[pi].steps[si].uses.push({t:'',st:'Proposed'});sv()};
-const pgDelU=(pi,si,ui)=>{S.programs[pi].steps[si].uses.splice(ui,1);sv()};
-const pgAddF=pi=>{S.programs[pi].found.push({id:uid(),n:'',at:S.programs[pi].steps[0].name,st:'Not started'});sv()};
-const pgDelF=(pi,fi)=>{S.programs[pi].found.splice(fi,1);sv()};
+/*@UI*/
+const pgTouch=g=>{g.asof='Updated '+fdl(today())};
+const pgDelBtn=(fn,msg)=>{window._pgd=()=>{cm();setTimeout(()=>del(fn,msg),260)};const a=$('#md .acts');if(a)a.insertAdjacentHTML('afterbegin','<button type="button" class="btn ghost danger" style="margin-right:auto" onclick="_pgd()">Delete</button>')};
+const stepOpts=g=>g.steps.map(s=>[s.id,s.name]);
+function pgEditCard(pi,si,ci,isNew){const g=S.programs[pi],c=isNew?{k:'use',t:'',d:'',st:'Proposed',ow:''}:g.steps[si].cards[ci];
+ sheet(isNew?'New card':'Edit card','',[['t','Title','',c.t,null,null,'What is this?'],['kd','Type','sel',c.k,[['use','Use case'],['build','What gets built']],'half'],['st','Status','sel',c.st,CST.map(x=>[x,x]),'half'],['si','Step','sel',String(si),g.steps.map((s,i)=>[String(i),s.name]),'half'],['o','Owner','',c.ow,null,'half','TBD'],['d','Notes','ta',c.d,null,null,'Details, dependencies, who to talk to']],'Save',r=>{
+  if(!r.t.trim())return false;const nc={id:c.id||uid(),k:r.kd,t:r.t.trim(),d:r.d.trim(),st:r.st,ow:r.o.trim()},ns=+r.si;
+  if(isNew)g.steps[ns].cards.push(nc);else{const arr=g.steps[si].cards;if(ns==si)arr[ci]=nc;else{arr.splice(ci,1);g.steps[ns].cards.push(nc)}}pgTouch(g);sv()},null,{ico:isNew?'plus':'pencil',rows:4});
+ if(!isNew)pgDelBtn(()=>{g.steps[si].cards.splice(ci,1)},'Card removed')}
+const pgAddCard=(pi,si)=>pgEditCard(pi,si,-1,true);
+function pgEditStep(pi,si){const g=S.programs[pi],s=g.steps[si];
+ sheet('Edit step','',[['name','Name','',s.name,null,'half'],['tag','Label','',s.tag,null,'half'],['st','Where it stands','sel',s.st,PST.map(x=>[x,x])],['what','What this step is','ta',s.what],['entry','Starts when','ta',s.entry],['exit','Moves on when','ta',s.exit],['proj','Linked project plan','sel',s.proj||'',[['','None'],...S.projects.filter(p=>!p.arch).map(p=>[p.id,p.name])]]],'Save',r=>{
+  if(!r.name.trim())return false;Object.assign(s,{name:r.name.trim(),tag:r.tag.trim(),st:r.st,what:r.what.trim(),entry:r.entry.trim(),exit:r.exit.trim(),proj:r.proj});pgTouch(g);sv()},null,{ico:'pencil',rows:3})}
+function pgEditGate(pi,gi){const g=S.programs[pi],x=g.gates[gi];
+ sheet('Edit gate','',[['t','Gate','',x.t],['st','Status','sel',x.st,GST.map(v=>[v,v]),'half'],['o','Decided by','',x.by,null,'half'],['need','Needed to pass','ta',x.need]],'Save',r=>{if(!r.t.trim())return false;Object.assign(x,{t:r.t.trim(),st:r.st,by:r.o.trim(),need:r.need.trim()});pgTouch(g);sv()},null,{ico:'gate',rows:4})}
+function pgEditFound(pi,fi,isNew){const g=S.programs[pi],f=isNew?{n:'',d:'',at:g.steps[0].id,st:'Not started'}:g.found[fi];
+ sheet(isNew?'New foundation':'Edit foundation','',[['n','Foundation','',f.n],['at','First needed in','sel',f.at,stepOpts(g),'half'],['st','Status','sel',f.st,FST.map(x=>[x,x]),'half'],['d','Notes','ta',f.d]],'Save',r=>{if(!r.n.trim())return false;const nf={id:f.id||uid(),n:r.n.trim(),d:r.d.trim(),at:r.at,st:r.st};if(isNew)g.found.push(nf);else g.found[fi]=nf;pgTouch(g);sv()},null,{ico:isNew?'plus':'layers',rows:3});
+ if(!isNew)pgDelBtn(()=>{g.found.splice(fi,1)},'Foundation removed')}
+function pgEditProg(pi){const g=S.programs[pi];sheet('Edit program','',[['name','Name','',g.name],['goal','Goal','ta',g.goal]],'Save',r=>{if(!r.name.trim())return false;g.name=r.name.trim();g.goal=r.goal.trim();pgTouch(g);sv()},null,{ico:'pencil',rows:4})}
+/* drag a card to another step, or before another card */
+let PGD=null;
+const pgDs=(e,pi,si,ci)=>{PGD={pi,si,ci};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','card')}catch(x){}e.currentTarget.classList.add('drag')};
+const pgDe=e=>{e.currentTarget.classList.remove('drag');$$('.pg-col.over').forEach(x=>x.classList.remove('over'));PGD=null};
+const pgDo=e=>{if(!PGD)return;e.preventDefault();e.currentTarget.classList.add('over')};
+const pgDl=e=>{if(!e.currentTarget.contains(e.relatedTarget))e.currentTarget.classList.remove('over')};
+const pgDr=(e,pi,si,before)=>{e.preventDefault();e.stopPropagation();if(!PGD||PGD.pi!=pi){return}const g=S.programs[pi],[c]=g.steps[PGD.si].cards.splice(PGD.ci,1),dst=g.steps[si].cards;let at=before==null?dst.length:before;if(PGD.si==si&&PGD.ci<at)at--;dst.splice(at,0,c);PGD=null;pgTouch(g);sv()};
 function progOne(g,pi){
- const ta=(path,val,ph,rows)=>`<textarea class="field auto" rows="${rows||2}" placeholder="${E(ph||'')}" onchange="pgSet(${pi},'${path}',this.value)">${E(val)}</textarea>`;
- const inp=(path,val,ph,cls)=>`<input class="field ${cls||''}" placeholder="${E(ph||'')}" value="${E(val)}" onchange="pgSet(${pi},'${path}',this.value)">`;
- const sel=(path,val,list,map,lab)=>`<select class="field pg-sel ${map[val]||''}" aria-label="${lab}" onchange="pgSet(${pi},'${path}',this.value)">${list.map(o=>`<option ${o==val?'selected':''}>${E(o)}</option>`).join('')}</select>`;
- const names=g.steps.map(s=>s.name);
- const step=(s,si)=>{const p=s.proj&&P(s.proj);
-  const link=p?`<button type="button" class="pg-proj" onclick="go('ws','${p.id}','plan')"><span><small>Project plan</small><b>${E(stg(p)||p.name)}</b></span><span class="pg-pct">${Math.round(pp(p))}%</span></button>`:'';
-  return `<article class="card pg-step rise" style="--i:${si+1}">
-  <div class="pg-top"><span class="pg-tag">${E(s.tag)}</span>${sel(`steps.${si}.st`,s.st,PST,PSC,'Step status')}</div>
-  ${inp(`steps.${si}.name`,s.name,'Step name','pg-name')}
-  ${ta(`steps.${si}.what`,s.what,'What this step is',4)}
-  ${link}
-  <div class="pg-blk"><div class="pg-lab">Use cases</div>
-   ${s.uses.map((u,ui)=>`<div class="pg-uc">${ta(`steps.${si}.uses.${ui}.t`,u.t,'Use case',2)}<div class="pg-ucr">${sel(`steps.${si}.uses.${ui}.st`,u.st,UST,UCL,'Use case status')}<button type="button" class="btn ghost sm" onclick="pgDelU(${pi},${si},${ui})" aria-label="Remove use case">Remove</button></div></div>`).join('')}
-   <button type="button" class="btn ghost sm" onclick="pgAddU(${pi},${si})">${ic('plus',14)}Add use case</button></div>
-  <div class="pg-blk"><div class="pg-lab">Starts when</div>${ta(`steps.${si}.entry`,s.entry,'What must be true to start',3)}</div>
-  <div class="pg-blk"><div class="pg-lab">Moves on when</div>${ta(`steps.${si}.exit`,s.exit,'The evidence that lets us move on',3)}</div>
- </article>`};
- const gate=(x,gi)=>`<div class="card pg-gate rise" style="--i:${gi+4}"><div class="pg-top">${inp(`gates.${gi}.t`,x.t,'Gate','pg-gname')}${sel(`gates.${gi}.st`,x.st,GST,GCL,'Gate status')}</div>
-  <div class="pg-lab">Needed to pass</div>${ta(`gates.${gi}.need`,x.need,'What must be shown',3)}<div class="pg-lab">Decided by</div>${inp(`gates.${gi}.by`,x.by,'Who decides')}</div>`;
- const mx=`<div class="pg-mx"><div class="pg-mh"></div>${g.steps.map(s=>`<div class="pg-mh">${E(s.name)}</div>`).join('')}
-  ${g.tracks.map((t,ti)=>`<div class="pg-rl">${E(t.n)}</div>${t.c.map((c,ci)=>`<div class="pg-cell"><span class="pg-cl">${E(names[ci]||'')}</span>${ta(`tracks.${ti}.c.${ci}`,c,'',3)}</div>`).join('')}`).join('')}</div>`;
- const fd=g.found.map((f,fi)=>`<div class="pg-fr">${inp(`found.${fi}.n`,f.n,'Foundation')}<select class="field" aria-label="First needed in" onchange="pgSet(${pi},'found.${fi}.at',this.value)">${names.map(n=>`<option ${n==f.at?'selected':''}>${E(n)}</option>`).join('')}</select>${sel(`found.${fi}.st`,f.st,FST,FCL,'Status')}<button type="button" class="btn ghost sm" onclick="pgDelF(${pi},${fi})" aria-label="Remove foundation">Remove</button></div>`).join('');
- return `<div class="phead rise"><div class="phl"><h1>Program plan</h1><p>${E(g.name)} · ${E(g.asof)}</p></div></div>
- <section class="card pg-goal rise"><div class="pg-g1"><div class="pg-lab">Program</div>${inp('name',g.name,'Program name')}</div><div class="pg-g2"><div class="pg-lab">Goal</div>${ta('goal',g.goal,'What this program is for',2)}</div></section>
- <div class="sec"><h2>The path</h2></div><div class="pg-steps">${g.steps.map(step).join('')}</div>
- <div class="sec"><h2>Gates between steps</h2></div><div class="pg-gates">${g.gates.map(gate).join('')}</div>
- <div class="sec"><h2>What gets built in each step</h2></div><p class="pg-note">Proposed. Edit as the scope firms up. The rows follow the five stages of the framework: trigger, call list, call execution, next actions, and the write-back to Customer 360.</p><section class="card pg-mxc rise">${mx}</section>
- <div class="sec"><h2>Foundations built once, used by every step</h2></div><section class="card pg-fnd rise">${fd}<div><button type="button" class="btn ghost sm" onclick="pgAddF(${pi})">${ic('plus',14)}Add foundation</button></div></section>`}
+ const all=g.steps.flatMap(s=>s.cards),n=k=>all.filter(c=>SDOT[c.st]==k).length,dot=(k,t)=>`<span class="pg-s s-${k}"><i></i>${E(t)}</span>`;
+ const hero=`<section class="pg-hero rise"><div class="pg-hl"><span class="pg-eye">Program plan · ${E(g.asof)}</span><h1>${E(g.name)}</h1><p>${E(g.goal)}</p><button type="button" class="btn sm" onclick="pgEditProg(${pi})">${ic('pencil',14)}Edit program</button></div>
+  <div class="pg-stats">${['live','prog','plan','prop'].map(k=>`<div class="pg-stat"><b>${n(k)}</b>${dot(k,SLAB[k][0].toUpperCase()+SLAB[k].slice(1))}</div>`).join('')}</div>
+  <div class="pg-j">${g.steps.map((s,si)=>`<div class="pg-jn ${s.st.toLowerCase()}"><i>${si+1}</i><span><b>${E(s.name)}</b><small>${E(s.st)}</small></span></div>${g.gates[si]&&si<g.steps.length-1?`<div class="pg-jl"><button type="button" class="pg-gc" onclick="pgEditGate(${pi},${si})" aria-label="${E(g.gates[si].t)}">${ic('gate',14)}${dot(GDOT[g.gates[si].st]||'prop',g.gates[si].st)}</button></div>`:''}`).join('')}</div></section>`;
+ const card=(c,si,ci)=>`<div class="pg-card ${c.k}" draggable="true" tabindex="0" role="button" aria-label="${E(c.t)}, ${E(c.st)}" onclick="pgEditCard(${pi},${si},${ci})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" ondragstart="pgDs(event,${pi},${si},${ci})" ondragend="pgDe(event)" ondrop="pgDr(event,${pi},${si},${ci})">
+  <div class="pg-ct">${dot(SDOT[c.st]||'prop',c.st)}<span class="pg-k">${c.k=='build'?'Build':'Use case'}</span></div><b>${E(c.t)}</b>${c.d?`<p>${E(c.d)}</p>`:''}${c.ow?`<span class="pg-ow">${E(c.ow)}</span>`:''}</div>`;
+ const col=(s,si)=>{const p=s.proj&&P(s.proj),cs=s.cards,cn=k=>cs.filter(c=>SDOT[c.st]==k).length,gt=si<g.steps.length-1?g.gates[si]:null,
+  bar=cs.length?`<div class="pg-bar">${['live','prog','plan','prop','drop'].map(k=>cn(k)?`<span class="s-${k}" style="flex:${cn(k)}"></span>`:'').join('')}</div>`:'<div class="pg-bar e"></div>',
+  leg=['live','prog','plan','prop','drop'].filter(k=>cn(k)).map(k=>cn(k)+' '+SLAB[k]).join(' · ');
+  return `<section class="pg-col ${s.st=='Now'?'now':''} rise" style="--i:${si+2}" ondragover="pgDo(event)" ondragleave="pgDl(event)" ondrop="pgDr(event,${pi},${si})">
+  <header class="pg-ch"><div class="pg-chr"><span class="pg-tag">${E(s.tag)}</span><span class="pg-pill ${PSC[s.st]||'k-N'}">${E(s.st)}</span><button type="button" class="pg-ib" aria-label="Edit step" onclick="pgEditStep(${pi},${si})">${ic('pencil',16)}</button></div>
+   <h2>${E(s.name)}</h2><p class="pg-what">${E(s.what)}</p>
+   ${p?`<button type="button" class="pg-proj" onclick="go('ws','${p.id}','plan')"><span><small>Project plan</small><b>${E(stg(p)||p.name)}</b></span><em>${Math.round(pp(p))}%</em></button>`:''}
+   ${bar}<div class="pg-leg">${leg||'No cards yet'}</div>
+   <div class="pg-rule"><div><small>Starts when</small><span>${E(s.entry||'TBD')}</span></div><div><small>Moves on when</small><span>${E(s.exit||'TBD')}</span></div></div></header>
+  <div class="pg-cards">${cs.map((c,ci)=>card(c,si,ci)).join('')}<button type="button" class="pg-add" onclick="pgAddCard(${pi},${si})">${ic('plus',15)}Add card</button></div>
+  ${gt?`<button type="button" class="pg-gate" onclick="pgEditGate(${pi},${si})"><span class="pg-gi">${ic('gate',17)}</span><span class="pg-gt"><b>${E(gt.t)}</b><small>Decided by ${E(gt.by||'TBD')}</small></span>${dot(GDOT[gt.st]||'prop',gt.st)}</button>`:''}</section>`};
+ const fnd=g.found.map((f,fi)=>{const at=g.steps.find(s=>s.id==f.at);return `<div class="pg-card fnd" tabindex="0" role="button" aria-label="${E(f.n)}, ${E(f.st)}" onclick="pgEditFound(${pi},${fi})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><div class="pg-ct">${dot(FDOT[f.st]||'prop',f.st)}<span class="pg-k">First in ${E(at?at.name:'')}</span></div><b>${E(f.n)}</b>${f.d?`<p>${E(f.d)}</p>`:''}</div>`}).join('');
+ return `${hero}<div class="pg-board">${g.steps.map(col).join('')}</div>
+ <div class="sec"><h2>Foundations built once, used by every step</h2></div><div class="pg-fnd">${fnd}<button type="button" class="pg-add" onclick="pgEditFound(${pi},-1,true)">${ic('plus',15)}Add foundation</button></div>`}
 function progPg(){const L=S.programs||[];if(!L.length)return `<div class="phead rise"><div class="phl"><h1>Program plan</h1><p>No program yet.</p></div></div>`;return L.map(progOne).join('')}
 
 function view(){return({dash,proj:p3,ws:p3,adhoc:adhocPg,rep:repPg,tpl,set:setPg,rev:revPg,te:tePg,guide:guidePg,prog:progPg}[V.pg]||dash)()}
